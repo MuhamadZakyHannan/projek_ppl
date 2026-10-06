@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas-bg: #f4efea;
+  --charcoal: #383838;
+  --sky-crayon: #6fc2ff;
+  --canary-banner: #ffde00;
+  --duck-orange: #ff9538;
+}
+
+body {
+  background-color: var(--canvas-bg);
+  color: var(--charcoal);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.02em;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hard neo-brutalist offset shadow utilities */
+.brutal-card {
+  background-color: #ffffff;
+  border: 2px solid #383838;
+  border-radius: 2px;
+  box-shadow: 4px 4px 0px 0px #383838;
+}
+
+.brutal-card-lg {
+  background-color: #ffffff;
+  border: 2px solid #383838;
+  border-radius: 2px;
+  box-shadow: 6px 6px 0px 0px #383838;
+}
+
+.brutal-btn-primary {
+  background-color: #6fc2ff;
+  color: #383838;
+  border: 2px solid #383838;
+  border-radius: 2px;
+  font-weight: 600;
+  box-shadow: 4px 4px 0px 0px #383838;
+  transition: all 0.1s ease-in-out;
+}
+
+.brutal-btn-primary:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #383838;
+}
+
+.brutal-btn-primary:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px #383838;
+}
+
+.brutal-btn-secondary {
+  background-color: #ffffff;
+  color: #383838;
+  border: 2px solid #383838;
+  border-radius: 2px;
+  font-weight: 500;
+  box-shadow: 4px 4px 0px 0px #383838;
+  transition: all 0.1s ease-in-out;
+}
+
+.brutal-btn-secondary:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #383838;
+}
+
+.brutal-btn-secondary:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px #383838;
+}
+
+.brutal-badge-yellow {
+  background-color: #ffde00;
+  color: #383838;
+  border: 1px solid #383838;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.brutal-input {
+  background-color: #ffffff;
+  border: 2px solid #383838;
+  border-radius: 2px;
+  color: #383838;
+  outline: none;
+  transition: border-color 0.15s ease-in-out;
+}
+
+.brutal-input:focus {
+  border-color: #6fc2ff;
+  box-shadow: 0 0 0 1px #6fc2ff;
+}
+
+/* Custom scrollbar matching neo-brutalist line style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4efea;
+  border-left: 1px solid #383838;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #383838;
+  border-radius: 0px;
+}
