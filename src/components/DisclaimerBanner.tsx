@@ -1,19 +1,16 @@
-import { AlertCircle } from "lucide-react";
+import { Info } from "lucide-react";
 
 export default function DisclaimerBanner({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`bg-canary border-2 border-charcoal p-3.5 shadow-brutal-sm flex items-start sm:items-center gap-3 ${className}`}
+      className={`flex items-center gap-2.5 px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-600 shadow-sm ${className}`}
     >
-      <div className="p-1 bg-charcoal text-canary rounded-[2px] shrink-0">
-        <AlertCircle className="w-5 h-5" />
+      <div className="w-5 h-5 rounded-md bg-slate-100 flex items-center justify-center shrink-0">
+        <Info className="w-3.5 h-3.5 text-slate-700" />
       </div>
-      <div className="text-xs font-mono font-medium text-charcoal leading-relaxed">
-        <strong className="font-bold underline uppercase mr-1">
-          Catatan Akademik Resmi:
-        </strong>
-        Hasil perhitungan pada sistem ini merupakan <strong>rekomendasi berbasis metode Multi Attribute Utility Theory (MAUT)</strong> untuk membantu pertimbangan mahasiswa, dan <strong>BUKAN merupakan keputusan akademik final</strong>. Keputusan pemilihan peminatan tetap berada pada mahasiswa melalui konsultasi dengan Dosen Pembimbing Akademik / Ketua Program Studi.
-      </div>
+      <p className="leading-snug">
+        <strong className="text-slate-900 font-medium">Catatan:</strong> Hasil ini merupakan rekomendasi pemilihan peminatan dan bukan keputusan akademik final. Silakan diskusikan hasil rekomendasi ini dengan Dosen Pembimbing Akademik Anda.
+      </p>
     </div>
   );
 }

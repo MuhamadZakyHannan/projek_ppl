@@ -1,42 +1,38 @@
 import Link from "next/link";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
-import { ArrowRight, CheckCircle2, Award, BookOpen, Layers, BarChart3, Database } from "lucide-react";
+import { ArrowRight, BookOpen, Heart, Briefcase, Sparkles, CheckCircle2 } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <div className="space-y-12">
-      {/* Hero Section */}
-      <section className="py-8 sm:py-14 text-center max-w-4xl mx-auto space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-frost border border-charcoal text-xs font-mono font-semibold shadow-brutal-sm">
-          <span className="w-2 h-2 rounded-full bg-duck-orange"></span>
-          <span>PROGRAM STUDI SISTEM INFORMASI</span>
+    <div className="space-y-10 py-4 w-full">
+      {/* Compact Hero Section */}
+      <section className="text-center py-6 sm:py-10 max-w-3xl mx-auto space-y-4">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-slate-200 rounded-full text-xs text-slate-600 shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-[#e4f222]"></span>
+          <span className="font-medium text-slate-800">Program Studi Sistem Informasi</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-charcoal leading-tight">
-          SISTEM PENDUKUNG KEPUTUSAN <br />
-          <span className="bg-sky px-2 border-2 border-charcoal shadow-brutal-sm inline-block mt-1">
-            REKOMENDASI PEMINATAN
-          </span>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
+          Temukan Peminatan Studi yang Tepat untuk Masa Depan Anda
         </h1>
 
-        <p className="text-sm sm:text-base text-charcoal/80 max-w-2xl mx-auto font-mono leading-relaxed">
-          Mengoptimalkan pemilihan peminatan mahasiswa berdasarkan kemampuan akademik relevan, minat pribadi, dan preferensi karier menggunakan metode <strong>Multi Attribute Utility Theory (MAUT)</strong>.
+        <p className="text-sm text-slate-600 leading-relaxed max-w-xl mx-auto">
+          Sistem pendukung keputusan yang membantu pertimbangan pemilihan peminatan secara objektif berdasarkan nilai mata kuliah prasyarat, minat keilmuan, dan tujuan karier Anda.
         </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap justify-center gap-4 pt-4">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/mahasiswa/rekomendasi"
-            className="px-6 py-3.5 brutal-btn-primary flex items-center gap-2 text-sm uppercase tracking-mono"
+            className="px-5 py-2.5 bg-[#e4f222] text-slate-900 border border-[#d4e21a] rounded-lg hover:bg-[#d8e51b] font-semibold text-xs tracking-wide flex items-center gap-2 shadow-xs transition-all"
           >
-            <span>Mulai Hitung Rekomendasi</span>
+            <span>Mulai Rekomendasi</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href="/login"
-            className="px-6 py-3.5 brutal-btn-secondary flex items-center gap-2 text-sm uppercase tracking-mono"
+            className="px-5 py-2.5 bg-white text-slate-800 border border-slate-300 rounded-lg hover:bg-slate-50 font-medium text-xs tracking-wide shadow-xs transition-all"
           >
-            <span>Masuk / Pilih Role</span>
+            <span>Masuk Akun</span>
           </Link>
         </div>
       </section>
@@ -44,139 +40,111 @@ export default function HomePage() {
       {/* Mandatory Official Disclaimer */}
       <DisclaimerBanner />
 
-      {/* Marquee Banner Ribbon */}
-      <div className="w-full bg-canary border-2 border-charcoal py-3 px-4 shadow-brutal overflow-hidden">
-        <div className="flex items-center justify-around gap-8 text-xs sm:text-sm font-bold uppercase tracking-wider text-charcoal select-none">
-          <span>★ C1: AKADEMIK RELEVAN (50%)</span>
-          <span className="hidden sm:inline">✦</span>
-          <span>★ C2: MINAT MAHASISWA (30%)</span>
-          <span className="hidden sm:inline">✦</span>
-          <span>★ C3: PREFERENSI KARIER (20%)</span>
-          <span className="hidden sm:inline">✦</span>
-          <span>★ NORMALISASI UTILITY RIGOROUS</span>
-        </div>
-      </div>
-
-      {/* Alternatives Showcase Grid */}
-      <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b-2 border-charcoal pb-3">
-          <div>
-            <h2 className="text-2xl font-bold uppercase tracking-tight">
-              TIGA PILIHAN ALTERNATIF PEMINATAN
-            </h2>
-            <p className="text-xs text-pencil">
-              Pilihan peminatan resmi Program Studi Sistem Informasi
-            </p>
-          </div>
-          <span className="text-xs font-bold px-2.5 py-1 bg-frost border border-charcoal self-start sm:self-auto">
-            KODE: A1, A2, A3
+      {/* 3 Alternatif Peminatan (Compact Cards) */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-semibold text-slate-900">
+            Pilihan Peminatan Program Studi
+          </h2>
+          <span className="text-xs text-slate-500">
+            3 Jalur Peminatan Resmi
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card A1 */}
-          <div className="brutal-card p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform border-t-8 border-t-rainbow-coral">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-slate-400 transition-colors shadow-xs">
             <div className="space-y-3">
-              <div className="flex justify-between items-start">
-                <span className="text-xs font-bold px-2 py-1 bg-frost border border-charcoal">
+              <div className="flex justify-between items-center">
+                <span className="text-[11px] font-semibold px-2 py-0.5 bg-slate-100 text-slate-800 rounded-md">
                   A1
                 </span>
-                <span className="text-2xl">💼</span>
+                <span className="text-xs text-slate-400 font-medium">Bisnis Digital</span>
               </div>
-              <h3 className="text-lg font-bold">E-Bisnis</h3>
-              <p className="text-xs text-graphite leading-relaxed">
-                Fokus pada integrasi strategi bisnis digital, e-commerce, Enterprise Resource Planning (ERP), dan tata kelola inovasi teknologi perusahaan.
+              <h3 className="text-base font-semibold text-slate-900">E-Bisnis</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Fokus pada integrasi strategi bisnis digital, e-commerce, sistem ERP enterprise, dan inovasi tata kelola teknologi.
               </p>
             </div>
-            <div className="mt-6 pt-4 border-t border-charcoal/20 space-y-2 text-xs">
-              <div className="font-semibold text-charcoal">Mata Kuliah Utama:</div>
-              <ul className="text-[11px] text-graphite space-y-1 list-disc list-inside">
-                <li>Manajemen & Bisnis Digital</li>
-                <li>Sistem ERP Perusahaan</li>
-                <li>Strategi Model Bisnis Digital</li>
-              </ul>
+            <div className="mt-5 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+              Mata kuliah: Manajemen Bisnis, Sistem ERP, Model Bisnis Digital
             </div>
           </div>
 
           {/* Card A2 */}
-          <div className="brutal-card p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform border-t-8 border-t-sky">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-slate-400 transition-colors shadow-xs">
             <div className="space-y-3">
-              <div className="flex justify-between items-start">
-                <span className="text-xs font-bold px-2 py-1 bg-frost border border-charcoal">
+              <div className="flex justify-between items-center">
+                <span className="text-[11px] font-semibold px-2 py-0.5 bg-slate-100 text-slate-800 rounded-md">
                   A2
                 </span>
-                <span className="text-2xl">📊</span>
+                <span className="text-xs text-slate-400 font-medium">Analitika Data</span>
               </div>
-              <h3 className="text-lg font-bold">Data Science</h3>
-              <p className="text-xs text-graphite leading-relaxed">
-                Fokus pada pemodelan analitika data, penambangan data, statistik komputasi, kecerdasan bisnis, dan ekstraksi wawasan strategis dari big data.
+              <h3 className="text-base font-semibold text-slate-900">Data Science</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Fokus pada pemodelan statistik, data mining, kecerdasan bisnis, dan ekstraksi wawasan strategis dari big data.
               </p>
             </div>
-            <div className="mt-6 pt-4 border-t border-charcoal/20 space-y-2 text-xs">
-              <div className="font-semibold text-charcoal">Mata Kuliah Utama:</div>
-              <ul className="text-[11px] text-graphite space-y-1 list-disc list-inside">
-                <li>Statistika & Probabilitas Data</li>
-                <li>Basis Data & Tata Kelola Data</li>
-                <li>Penambangan Data & Analitika</li>
-              </ul>
+            <div className="mt-5 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+              Mata kuliah: Statistika Data, Basis Data Lanjut, Data Mining
             </div>
           </div>
 
           {/* Card A3 */}
-          <div className="brutal-card p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform border-t-8 border-t-rainbow-mint">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-slate-400 transition-colors shadow-xs">
             <div className="space-y-3">
-              <div className="flex justify-between items-start">
-                <span className="text-xs font-bold px-2 py-1 bg-frost border border-charcoal">
+              <div className="flex justify-between items-center">
+                <span className="text-[11px] font-semibold px-2 py-0.5 bg-slate-100 text-slate-800 rounded-md">
                   A3
                 </span>
-                <span className="text-2xl">⚙️</span>
+                <span className="text-xs text-slate-400 font-medium">Rekayasa Software</span>
               </div>
-              <h3 className="text-lg font-bold">Perancangan Sistem</h3>
-              <p className="text-xs text-graphite leading-relaxed">
-                Fokus pada rekayasa perangkat lunak, arsitektur sistem informasi enterprise, perancangan antarmuka pengguna, dan pengembangan aplikasi skala besar.
+              <h3 className="text-base font-semibold text-slate-900">Perancangan Sistem</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Fokus pada rekayasa perangkat lunak, arsitektur sistem informasi enterprise, perancangan UI/UX, dan pengembangan aplikasi.
               </p>
             </div>
-            <div className="mt-6 pt-4 border-t border-charcoal/20 space-y-2 text-xs">
-              <div className="font-semibold text-charcoal">Mata Kuliah Utama:</div>
-              <ul className="text-[11px] text-graphite space-y-1 list-disc list-inside">
-                <li>Analisis & Perancangan SI</li>
-                <li>Pemrograman Objek Lanjut</li>
-                <li>Rekayasa Perangkat Lunak</li>
-              </ul>
+            <div className="mt-5 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+              Mata kuliah: Analisis & Perancangan SI, Pemrograman OOP, Rekayasa Perangkat Lunak
             </div>
           </div>
         </div>
       </section>
 
-      {/* How It Works Section */}
-      <section className="brutal-card p-6 sm:p-8 space-y-6">
-        <h2 className="text-xl font-bold uppercase tracking-tight flex items-center gap-2">
-          <span>ALUR PERHITUNGAN MULTI ATTRIBUTE UTILITY THEORY</span>
+      {/* 3 Langkah Mudah (Compact & Non-Technical) */}
+      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 shadow-xs">
+        <h2 className="text-base font-semibold text-slate-900">
+          3 Langkah Mudah Mendapatkan Rekomendasi
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
-          <div className="p-4 bg-cream-canvas border border-charcoal space-y-2">
-            <div className="font-bold text-sm text-duck-orange">01. INPUT DATA</div>
-            <p className="text-graphite">
-              Mahasiswa memasukkan nilai mata kuliah relevan, skor minat (0-100), dan preferensi karier (0-100).
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="p-3.5 bg-slate-50 rounded-lg space-y-1.5 border border-slate-100">
+            <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+              <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-800 flex items-center justify-center text-[11px] font-bold">1</span>
+              <span>Cek Nilai Akademik</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Sistem secara otomatis memeriksa capaian nilai mata kuliah prasyarat yang relevan.
             </p>
           </div>
-          <div className="p-4 bg-cream-canvas border border-charcoal space-y-2">
-            <div className="font-bold text-sm text-sky">02. MATRIKS & MIN/MAX</div>
-            <p className="text-graphite">
-              Sistem membentuk matriks keputusan dan mencari nilai minimum serta maksimum pada setiap kriteria.
+
+          <div className="p-3.5 bg-slate-50 rounded-lg space-y-1.5 border border-slate-100">
+            <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+              <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-800 flex items-center justify-center text-[11px] font-bold">2</span>
+              <span>Isi Kuesioner Singkat</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Jawab 12 pertanyaan singkat mengenai topik yang Anda sukai dan profesi impian Anda.
             </p>
           </div>
-          <div className="p-4 bg-cream-canvas border border-charcoal space-y-2">
-            <div className="font-bold text-sm text-canary">03. UTILITY (U_ij)</div>
-            <p className="text-graphite">
-              Normalisasi benefit dihitung: Uij = (xij - min) / (max - min). Jika max = min, nilai utility bernilai 1.0.
-            </p>
-          </div>
-          <div className="p-4 bg-cream-canvas border border-charcoal space-y-2">
-            <div className="font-bold text-sm text-rainbow-coral">04. SKOR & RANKING</div>
-            <p className="text-graphite">
-              Skor akhir dihitung: Vi = Σ(wj × Uij). Alternatif diurutkan dari skor tertinggi dan disimpan secara atomik.
+
+          <div className="p-3.5 bg-slate-50 rounded-lg space-y-1.5 border border-slate-100">
+            <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+              <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-800 flex items-center justify-center text-[11px] font-bold">3</span>
+              <span>Dapatkan Rekomendasi</span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Sistem menampilkan peminatan yang paling sesuai beserta urutan peringkatnya.
             </p>
           </div>
         </div>
