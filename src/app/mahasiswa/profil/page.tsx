@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { UserProfile } from "@/shared/types";
-import { User, CheckCircle2, ShieldCheck, ArrowLeft } from "lucide-react";
+import { User, CheckCircle2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
 
@@ -52,99 +52,99 @@ export default function StudentProfilePage() {
 
   if (loading) {
     return (
-      <div className="brutal-card p-12 text-center text-xs font-mono">
+      <div className="bg-paper border border-hairline rounded-2xl p-12 text-center text-xs text-ash">
         Memuat profil mahasiswa...
       </div>
     );
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <Link
           href="/mahasiswa/dashboard"
-          className="px-3 py-1.5 brutal-btn-secondary text-xs uppercase flex items-center gap-1.5"
+          className="px-3 py-1.5 bg-paper border border-hairline rounded-md text-xs text-ink hover:bg-bone flex items-center gap-1.5 transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft className="w-3.5 h-3.5 text-ash" />
           <span>Kembali ke Dashboard</span>
         </Link>
-        <span className="text-[11px] font-mono text-pencil">
+        <span className="text-[11px] text-ash">
           Status Akun: {profile?.isActive ? "Aktif" : "Non-Aktif"}
         </span>
       </div>
 
       <DisclaimerBanner />
 
-      <div className="brutal-card p-6 sm:p-8 space-y-6 bg-frost">
-        <div className="flex items-center gap-4 border-b-2 border-charcoal pb-4">
-          <div className="w-12 h-12 bg-sky border-2 border-charcoal flex items-center justify-center text-charcoal shadow-brutal-sm">
-            <User className="w-6 h-6" />
+      <div className="bg-paper border border-hairline rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="flex items-center gap-4 border-b border-hairline pb-4">
+          <div className="w-10 h-10 rounded-md bg-ink text-paper flex items-center justify-center">
+            <User className="w-5 h-5 text-highlighter" />
           </div>
           <div>
-            <span className="text-[10px] font-bold px-2 py-0.5 bg-canary border border-charcoal uppercase">
+            <span className="text-[10px] px-2.5 py-0.5 bg-bone border border-hairline rounded-md uppercase tracking-caption text-ash">
               DATA DIRI MAHASISWA
             </span>
-            <h1 className="text-xl sm:text-2xl font-black uppercase tracking-tight mt-1">
+            <h1 className="text-xl sm:text-2xl font-normal tracking-tight text-ink mt-1">
               Profil Mahasiswa
             </h1>
-            <p className="text-xs text-graphite font-mono">
+            <p className="text-xs text-ash">
               Program Studi Sistem Informasi
             </p>
           </div>
         </div>
 
         {message && (
-          <div className="p-3 bg-rainbow-mint/20 border-2 border-charcoal text-xs text-charcoal font-semibold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-rainbow-mint shrink-0" />
+          <div className="p-3 bg-bone border border-hairline rounded-xl text-xs text-ink flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-ink shrink-0" />
             <span>{message}</span>
           </div>
         )}
 
-        <form onSubmit={handleUpdate} className="space-y-4 font-mono text-xs">
+        <form onSubmit={handleUpdate} className="space-y-4 text-xs">
           <div>
-            <label className="block font-bold uppercase mb-1">
+            <label className="block text-[11px] uppercase tracking-caption text-ash mb-1.5 font-normal">
               Nama Lengkap Mahasiswa
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2 brutal-input font-bold text-sm"
+              className="w-full px-3.5 py-2.5 bg-paper border border-hairline rounded-[10px] text-sm text-ink outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors"
               required
             />
           </div>
 
           <div>
-            <label className="block font-bold uppercase mb-1">
+            <label className="block text-[11px] uppercase tracking-caption text-ash mb-1.5 font-normal">
               Nomor Induk Mahasiswa (NIM)
             </label>
             <input
               type="text"
               value={nim}
               onChange={(e) => setNim(e.target.value)}
-              placeholder="102022001"
-              className="w-full px-3 py-2 brutal-input font-bold text-sm"
+              placeholder="A12.2023.06974"
+              className="w-full px-3.5 py-2.5 bg-paper border border-hairline rounded-[10px] text-sm text-ink outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors font-mono"
             />
           </div>
 
-          <div className="p-4 bg-chalk border border-charcoal space-y-1">
-            <div className="font-bold text-charcoal">Informasi Akun:</div>
-            <div className="text-graphite">• Role Sistem: {profile?.role}</div>
-            <div className="text-graphite">
-              • ID Profil: {profile?.id}
-            </div>
-            <div className="text-graphite">
+          <div className="p-4 bg-bone rounded-xl space-y-1 text-xs">
+            <div className="text-[11px] uppercase tracking-caption text-ink font-medium">Informasi Akun:</div>
+            <div className="text-ash">• Role Sistem: <span className="text-ink">{profile?.role}</span></div>
+            <div className="text-ash">• ID Profil: <span className="text-ink font-mono">{profile?.id}</span></div>
+            <div className="text-ash">
               • Tanggal Terdaftar:{" "}
-              {profile?.createdAt
-                ? new Date(profile.createdAt).toLocaleDateString("id-ID")
-                : "-"}
+              <span className="text-ink">
+                {profile?.createdAt
+                  ? new Date(profile.createdAt).toLocaleDateString("id-ID")
+                  : "-"}
+              </span>
             </div>
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-3 brutal-btn-primary text-xs uppercase font-bold"
+            className="w-full py-2.5 bg-highlighter text-ink rounded-md hover:bg-[#d8e51b] font-medium text-xs tracking-wide transition-colors disabled:opacity-50"
           >
             {saving ? "Menyimpan Perubahan..." : "Simpan Perubahan Profil"}
           </button>
