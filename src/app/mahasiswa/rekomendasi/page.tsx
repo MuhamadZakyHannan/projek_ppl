@@ -1,21 +1,21 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RecommendationFullView } from "@/shared/types";
 import {
   ArrowRight,
   ArrowLeft,
-  CheckCircle2,
   Award,
   RefreshCw,
   Edit3,
-  HelpCircle,
   BookOpen,
   Sparkles,
   ChevronDown,
   ChevronUp,
+  CheckCircle2,
 } from "lucide-react";
+import DisclaimerBanner from "@/components/DisclaimerBanner";
 
 interface QuestionItem {
   id: string;
@@ -38,7 +38,6 @@ interface CourseGradeItem {
 }
 
 export default function StudentRecommendationFlowPage() {
-  // Stages: 1. Data Akademik, 2. Kuesioner Singkat, 3. Tinjau Jawaban, 4. Hasil Rekomendasi
   const [stage, setStage] = useState<1 | 2 | 3 | 4>(1);
 
   // Stage 1: Academic Data
@@ -60,7 +59,6 @@ export default function StudentRecommendationFlowPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Load initial data
   useEffect(() => {
     Promise.all([
       fetch("/api/student/grades").then((r) => r.json()),
@@ -84,31 +82,6 @@ export default function StudentRecommendationFlowPage() {
       });
   }, []);
 
-  // Keyboard navigation for questionnaire
-  useEffect(() => {
-    if (stage !== 2 || questions.length === 0) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const q = questions[currentQuestionIdx];
-      if (!q) return;
-
-      // Number keys 1-5
-      if (["1", "2", "3", "4", "5"].includes(e.key)) {
-        const val = parseInt(e.key, 10);
-        setAnswers((prev) => ({ ...prev, [q.id]: val }));
-      } else if (e.key === "ArrowRight" || e.key === "Enter") {
-        if (answers[q.id]) {
-          handleNextQuestion();
-        }
-      } else if (e.key === "ArrowLeft") {
-        handlePrevQuestion();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [stage, currentQuestionIdx, questions, answers]);
-
   const handleSelectOption = (questionId: string, val: number) => {
     setAnswers((prev) => ({
       ...prev,
@@ -120,7 +93,6 @@ export default function StudentRecommendationFlowPage() {
     if (currentQuestionIdx < questions.length - 1) {
       setCurrentQuestionIdx((prev) => prev + 1);
     } else {
-      // Finished all questions -> go to Stage 3 (Tinjau Jawaban)
       setStage(3);
     }
   };
@@ -131,15 +103,12 @@ export default function StudentRecommendationFlowPage() {
     }
   };
 
-  // Jump to specific question from review page
   const handleEditQuestion = (index: number) => {
     setCurrentQuestionIdx(index);
     setStage(2);
   };
 
-  // Preset for test case reference
   const handleApplyReferencePreset = () => {
-    // Academic courses preset
     setCourses((prev) =>
       prev.map((c) => {
         if (c.code.startsWith("SI1")) return { ...c, score: 75 };
@@ -149,35 +118,27 @@ export default function StudentRecommendationFlowPage() {
       })
     );
 
-    // Questionnaire answers:
-    // A1 (E-Bisnis): interest avg = 4.2 (80), career avg = 3.8 (70)
-    // A2 (Data Science): interest avg = 3.8 (70), career avg = 4.6 (90)
-    // A3 (Perancangan Sistem): interest avg = 4.4 (85), career avg = 4.0 (75)
-    // Note: Likert 1-5 discrete answers:
-    // q1 (A1 int): 4, q7 (A1 int): 4 -> avg 4.0 or we can simulate
     const presetAnswers: { [qId: string]: number } = {
-      q1: 4, // A1 int
-      q2: 4, // A2 int
-      q3: 5, // A3 int
-      q4: 4, // A1 car
-      q5: 5, // A2 car
-      q6: 4, // A3 car
-      q7: 4, // A1 int
-      q8: 3, // A2 int
-      q9: 4, // A3 int
-      q10: 3, // A1 car
-      q11: 4, // A2 car
-      q12: 4, // A3 car
+      q1: 4,
+      q2: 4,
+      q3: 5,
+      q4: 4,
+      q5: 5,
+      q6: 4,
+      q7: 4,
+      q8: 3,
+      q9: 4,
+      q10: 3,
+      q11: 4,
+      q12: 4,
     };
     setAnswers(presetAnswers);
   };
 
-  // Run recommendation calculation from backend
   const handleCalculateRecommendation = async () => {
     setError(null);
     setSubmitting(true);
     try {
-      // 1. Save courses first
       await fetch("/api/student/grades", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -189,7 +150,6 @@ export default function StudentRecommendationFlowPage() {
         }),
       });
 
-      // 2. Submit questionnaire answers and calculate MAUT on backend
       const res = await fetch("/api/recommendations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -210,8 +170,8 @@ export default function StudentRecommendationFlowPage() {
 
   if (loading) {
     return (
-      <div className="brutal-card p-12 text-center text-xs font-mono">
-        Memuat alur rekomendasi peminatan...
+      <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-xs text-slate-500 w-full">
+        Memuat data rekomendasi...
       </div>
     );
   }
@@ -223,76 +183,75 @@ export default function StudentRecommendationFlowPage() {
   const progressPercent = totalQuestions > 0 ? (answeredCount / totalQuestions) * 100 : 0;
 
   return (
-    <div className="space-y-6">
-      {/* Step Stepper Header */}
-      <div className="brutal-card p-4 sm:p-5 bg-frost">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-charcoal/20 pb-3">
+    <div className="space-y-6 w-full py-2">
+      {/* Compact Stepper Header */}
+      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3 shadow-xs">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
-            <span className="text-[10px] font-bold px-2 py-0.5 bg-canary border border-charcoal uppercase">
-              LANGKAH {stage} DARI 4
-            </span>
-            <h1 className="text-xl sm:text-2xl font-black uppercase tracking-tight mt-1">
-              {stage === 1 && "Data Akademik"}
-              {stage === 2 && "Kuesioner Singkat"}
-              {stage === 3 && "Tinjau Jawaban"}
-              {stage === 4 && "Hasil Rekomendasi"}
+            <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
+              Langkah {stage} dari 4
+            </div>
+            <h1 className="text-lg sm:text-xl font-semibold text-slate-900 mt-0.5">
+              {stage === 1 && "1. Konfirmasi Nilai Mata Kuliah Prasyarat"}
+              {stage === 2 && "2. Kuesioner Minat & Karier"}
+              {stage === 3 && "3. Tinjau Jawaban Anda"}
+              {stage === 4 && "4. Hasil Rekomendasi Peminatan"}
             </h1>
           </div>
 
-          {/* Quick preset helper for reference case testing */}
           {stage < 4 && (
             <button
               type="button"
               onClick={handleApplyReferencePreset}
-              className="px-2.5 py-1 bg-frost border border-charcoal hover:bg-canary text-[11px] font-bold shadow-brutal-sm flex items-center gap-1.5"
-              title="Isi otomatis data nilai dan contoh jawaban kuesioner"
+              className="px-2.5 py-1 bg-slate-50 border border-slate-200 hover:bg-slate-100 rounded-md text-[11px] text-slate-600 flex items-center gap-1.5 transition-colors"
+              title="Isi otomatis contoh jawaban"
             >
-              <Sparkles className="w-3.5 h-3.5 text-duck-orange" />
-              <span>Gunakan Contoh Jawaban</span>
+              <Sparkles className="w-3 h-3 text-slate-500" />
+              <span>Contoh Jawaban Cepat</span>
             </button>
           )}
         </div>
 
-        {/* Stepper Dots */}
-        <div className="grid grid-cols-4 gap-2 pt-3 text-[11px] font-bold font-mono text-center">
+        {/* Compact Stepper Pills */}
+        <div className="grid grid-cols-4 gap-2 pt-1 text-xs text-center font-medium">
           <div
-            className={`py-1.5 border border-charcoal ${
+            className={`py-1.5 rounded-lg border text-[11px] transition-all ${
               stage === 1
-                ? "bg-sky text-charcoal font-black shadow-brutal-sm"
+                ? "bg-slate-900 text-white border-slate-900 shadow-xs"
                 : stage > 1
-                ? "bg-notebook text-charcoal"
-                : "bg-chalk text-pencil"
+                ? "bg-slate-100 text-slate-700 border-slate-200"
+                : "bg-white text-slate-400 border-slate-200"
             }`}
           >
-            1. Data Akademik
+            1. Akademik
           </div>
           <div
-            className={`py-1.5 border border-charcoal ${
+            className={`py-1.5 rounded-lg border text-[11px] transition-all ${
               stage === 2
-                ? "bg-sky text-charcoal font-black shadow-brutal-sm"
+                ? "bg-slate-900 text-white border-slate-900 shadow-xs"
                 : stage > 2
-                ? "bg-notebook text-charcoal"
-                : "bg-chalk text-pencil"
+                ? "bg-slate-100 text-slate-700 border-slate-200"
+                : "bg-white text-slate-400 border-slate-200"
             }`}
           >
             2. Kuesioner
           </div>
           <div
-            className={`py-1.5 border border-charcoal ${
+            className={`py-1.5 rounded-lg border text-[11px] transition-all ${
               stage === 3
-                ? "bg-sky text-charcoal font-black shadow-brutal-sm"
+                ? "bg-slate-900 text-white border-slate-900 shadow-xs"
                 : stage > 3
-                ? "bg-notebook text-charcoal"
-                : "bg-chalk text-pencil"
+                ? "bg-slate-100 text-slate-700 border-slate-200"
+                : "bg-white text-slate-400 border-slate-200"
             }`}
           >
-            3. Tinjau Jawaban
+            3. Tinjau
           </div>
           <div
-            className={`py-1.5 border border-charcoal ${
+            className={`py-1.5 rounded-lg border text-[11px] transition-all ${
               stage === 4
-                ? "bg-sky text-charcoal font-black shadow-brutal-sm"
-                : "bg-chalk text-pencil"
+                ? "bg-[#e4f222] text-slate-900 border-[#d4e21a] font-semibold shadow-xs"
+                : "bg-white text-slate-400 border-slate-200"
             }`}
           >
             4. Hasil
@@ -301,47 +260,39 @@ export default function StudentRecommendationFlowPage() {
       </div>
 
       {error && (
-        <div className="p-3 bg-rainbow-coral/20 border-2 border-charcoal text-xs text-charcoal font-semibold">
-          ⚠ {error}
+        <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700 flex items-center gap-2">
+          <span>⚠ {error}</span>
         </div>
       )}
 
-      {/* =========================================================================
-          STAGE 1: DATA AKADEMIK
-         ========================================================================= */}
+      {/* STAGE 1: DATA AKADEMIK */}
       {stage === 1 && (
-        <div className="space-y-6">
-          <div className="brutal-card p-5 bg-chalk text-xs space-y-1">
-            <div className="font-bold flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-duck-orange" />
-              <span>Informasi Kesiapan Akademik:</span>
-            </div>
-            <p className="text-graphite">
-              Nilai mata kuliah di bawah ini diambil dari riwayat studi Anda dan digunakan oleh sistem untuk mengevaluasi kesiapan studi pada masing-masing peminatan secara otomatis. Anda tidak perlu menghitung rumus apa pun.
-            </p>
-          </div>
-
-          <div className="brutal-card overflow-hidden">
-            <div className="p-3.5 bg-frost border-b-2 border-charcoal font-bold text-xs uppercase flex justify-between items-center">
-              <span>Daftar Mata Kuliah Prasyarat ({courses.length})</span>
-              <span className="text-[11px] text-pencil">Nilai Terdata</span>
+        <div className="space-y-4">
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+            <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+              <span className="text-xs font-semibold text-slate-800">
+                Nilai Mata Kuliah Prasyarat
+              </span>
+              <span className="text-[11px] text-slate-500">
+                Nilai skala 0 - 100
+              </span>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-xs font-mono border-collapse">
+              <table className="w-full text-xs">
                 <thead>
-                  <tr className="bg-chalk border-b border-charcoal text-left">
-                    <th className="p-3">Kode</th>
-                    <th className="p-3">Nama Mata Kuliah</th>
-                    <th className="p-3 text-right">Nilai Akhir</th>
+                  <tr className="border-b border-slate-100 text-left text-slate-400 font-medium bg-slate-50/30">
+                    <th className="py-2.5 px-4">Kode</th>
+                    <th className="py-2.5 px-4">Nama Mata Kuliah</th>
+                    <th className="py-2.5 px-4 text-right">Nilai Akhir</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-charcoal/20">
+                <tbody className="divide-y divide-slate-100">
                   {courses.map((c) => (
-                    <tr key={c.courseId} className="hover:bg-ice/30">
-                      <td className="p-3 font-bold">{c.code}</td>
-                      <td className="p-3">{c.name}</td>
-                      <td className="p-3 text-right">
+                    <tr key={c.courseId} className="hover:bg-slate-50/60 transition-colors">
+                      <td className="py-2.5 px-4 font-mono font-medium text-slate-700">{c.code}</td>
+                      <td className="py-2.5 px-4 text-slate-800">{c.name}</td>
+                      <td className="py-2.5 px-4 text-right">
                         <input
                           type="number"
                           min="0"
@@ -360,7 +311,7 @@ export default function StudentRecommendationFlowPage() {
                               )
                             );
                           }}
-                          className="w-20 px-2 py-1 brutal-input text-right font-bold text-xs"
+                          className="w-16 px-2 py-1 bg-white border border-slate-300 rounded-md text-right text-xs font-semibold text-slate-900 outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800"
                         />
                       </td>
                     </tr>
@@ -374,101 +325,86 @@ export default function StudentRecommendationFlowPage() {
             <button
               type="button"
               onClick={() => setStage(2)}
-              className="px-6 py-3.5 brutal-btn-primary text-xs uppercase flex items-center gap-2"
+              className="px-5 py-2.5 bg-[#e4f222] text-slate-900 border border-[#d4e21a] rounded-lg hover:bg-[#d8e51b] font-semibold text-xs tracking-wide flex items-center gap-2 shadow-xs transition-all"
             >
-              <span>Lanjut ke Kuesioner Singkat</span>
+              <span>Lanjut ke Kuesioner</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       )}
 
-      {/* =========================================================================
-          STAGE 2: KUESIONER SINGKAT (1 Pertanyaan per Layar)
-         ========================================================================= */}
+      {/* STAGE 2: KUESIONER SINGKAT */}
       {stage === 2 && currentQ && (
-        <div className="space-y-6">
-          {/* Progress Bar & Header */}
-          <div className="brutal-card p-4 bg-frost space-y-2">
-            <div className="flex justify-between items-center text-xs font-bold font-mono">
-              <span className="text-charcoal uppercase">
+        <div className="space-y-4">
+          {/* Progress bar */}
+          <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2 shadow-xs">
+            <div className="flex justify-between items-center text-xs">
+              <span className="font-semibold text-slate-800">
                 Pertanyaan {currentQuestionIdx + 1} dari {totalQuestions}
               </span>
-              <span className="text-pencil text-[11px]">
-                {answeredCount} dari {totalQuestions} terjawab ({Math.round(progressPercent)}%)
+              <span className="text-slate-400 text-[11px]">
+                {answeredCount}/{totalQuestions} terjawab
               </span>
             </div>
-
-            {/* Visual progress bar */}
-            <div className="w-full h-3 bg-chalk border-2 border-charcoal overflow-hidden">
+            <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
               <div
-                className="h-full bg-sky transition-all duration-300"
+                className="h-full bg-slate-900 transition-all duration-300 rounded-full"
                 style={{ width: `${((currentQuestionIdx + 1) / totalQuestions) * 100}%` }}
               ></div>
             </div>
           </div>
 
-          {/* Neutral Statement Card */}
-          <div className="brutal-card-lg p-6 sm:p-10 bg-frost space-y-8 min-h-[340px] flex flex-col justify-between">
-            <div className="space-y-4">
-              <div className="inline-block px-2.5 py-0.5 bg-chalk border border-charcoal text-[11px] font-bold text-graphite uppercase">
-                PERNYATAAN NO. {currentQuestionIdx + 1}
-              </div>
-
-              {/* Big, clear, neutral statement font */}
-              <h2 className="text-lg sm:text-2xl font-bold text-charcoal leading-relaxed font-mono">
+          {/* Question Card */}
+          <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6 shadow-xs min-h-[280px] flex flex-col justify-between">
+            <div className="space-y-2">
+              <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">
+                Pernyataan Nomor {currentQuestionIdx + 1}
+              </span>
+              <h2 className="text-lg sm:text-xl font-medium text-slate-900 leading-relaxed">
                 "{currentQ.statement}"
               </h2>
-
-              {/* Mandatory friendly companion text */}
-              <p className="text-xs text-graphite font-mono italic">
-                Jawab berdasarkan diri Anda sendiri. Tidak ada jawaban benar atau salah, dan Anda tidak perlu menghitung nilai apa pun.
+              <p className="text-xs text-slate-400">
+                Pilih jawaban yang paling sesuai dengan diri Anda.
               </p>
             </div>
 
-            {/* 5 Likert Selectable Cards / Radio Buttons */}
-            <div className="space-y-2.5 pt-4">
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-                {options.map((opt) => {
-                  const isSelected = answers[currentQ.id] === opt.value;
-                  return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => handleSelectOption(currentQ.id, opt.value)}
-                      className={`p-3.5 border-2 text-left sm:text-center transition-all flex sm:flex-col items-center justify-between sm:justify-center gap-2 rounded-[2px] font-mono ${
-                        isSelected
-                          ? "bg-sky border-charcoal font-black shadow-brutal translate-x-0.5 translate-y-0.5"
-                          : "bg-frost border-charcoal/40 hover:border-charcoal hover:bg-ice/30"
-                      }`}
-                    >
-                      <span className="w-6 h-6 rounded-full border border-charcoal flex items-center justify-center text-xs font-bold shrink-0 bg-white">
-                        {opt.value}
-                      </span>
-                      <span className="text-xs leading-tight font-medium">
-                        {opt.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="hidden sm:flex justify-between text-[10px] text-pencil px-1 font-mono">
-                <span>(Tekan tombol angka 1 untuk Sangat Tidak Sesuai)</span>
-                <span>(Tekan tombol angka 5 untuk Sangat Sesuai)</span>
-              </div>
+            {/* 5 Likert Options */}
+            <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+              {options.map((opt) => {
+                const isSelected = answers[currentQ.id] === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => handleSelectOption(currentQ.id, opt.value)}
+                    className={`p-3 rounded-lg border text-left sm:text-center transition-all flex sm:flex-col items-center justify-between sm:justify-center gap-1.5 ${
+                      isSelected
+                        ? "bg-[#e4f222] border-[#d4e21a] text-slate-900 font-semibold shadow-xs"
+                        : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                    }`}
+                  >
+                    <span className="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[11px] shrink-0 bg-white text-slate-800 font-medium">
+                      {opt.value}
+                    </span>
+                    <span className="text-xs font-normal">
+                      {opt.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* Navigation Controls */}
-          <div className="flex justify-between items-center pt-2">
+          <div className="flex justify-between items-center">
             <button
               type="button"
               onClick={handlePrevQuestion}
               disabled={currentQuestionIdx === 0}
-              className="px-4 py-2.5 brutal-btn-secondary text-xs uppercase flex items-center gap-2 disabled:opacity-40"
+              className="px-4 py-2 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 disabled:opacity-40 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 text-slate-400" />
               <span>Sebelumnya</span>
             </button>
 
@@ -476,15 +412,15 @@ export default function StudentRecommendationFlowPage() {
               type="button"
               onClick={handleNextQuestion}
               disabled={!isCurrentAnswered}
-              className={`px-6 py-3 text-xs uppercase font-bold flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-lg text-xs font-semibold tracking-wide flex items-center gap-2 transition-all ${
                 isCurrentAnswered
-                  ? "brutal-btn-primary"
-                  : "bg-pencil/30 text-pencil border-2 border-pencil cursor-not-allowed"
+                  ? "bg-[#e4f222] text-slate-900 border border-[#d4e21a] hover:bg-[#d8e51b] shadow-xs"
+                  : "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
               }`}
             >
               <span>
                 {currentQuestionIdx === totalQuestions - 1
-                  ? "Selesai & Tinjau Jawaban"
+                  ? "Tinjau Jawaban"
                   : "Lanjut"}
               </span>
               <ArrowRight className="w-4 h-4" />
@@ -493,63 +429,44 @@ export default function StudentRecommendationFlowPage() {
         </div>
       )}
 
-      {/* =========================================================================
-          STAGE 3: TINJAU JAWABAN
-         ========================================================================= */}
+      {/* STAGE 3: TINJAU JAWABAN */}
       {stage === 3 && (
-        <div className="space-y-6">
-          <div className="brutal-card p-5 bg-notebook text-xs space-y-1">
-            <div className="font-bold text-charcoal">
-              Tinjau Pilihan Jawaban Anda:
-            </div>
-            <p className="text-graphite">
-              Berikut adalah ringkasan respon kuesioner Anda. Anda dapat mengubah jawaban pernyataan kapan saja sebelum sistem memproses rekomendasi peminatan.
-            </p>
-          </div>
-
-          <div className="brutal-card overflow-hidden">
-            <div className="p-3.5 bg-frost border-b-2 border-charcoal font-bold text-xs uppercase flex justify-between items-center">
-              <span>Ringkasan 12 Pernyataan Kuesioner</span>
-              <span className="text-[11px] text-duck-orange font-bold">
-                {answeredCount === totalQuestions
-                  ? "✔ Lengkap"
-                  : `Belum Lengkap (${answeredCount}/${totalQuestions})`}
+        <div className="space-y-4">
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+            <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+              <span className="text-xs font-semibold text-slate-800">
+                Ringkasan Respon Kuesioner ({answeredCount}/{totalQuestions})
+              </span>
+              <span className="text-[11px] text-emerald-600 font-medium">
+                {answeredCount === totalQuestions ? "✔ Semua telah dijawab" : "Belum lengkap"}
               </span>
             </div>
 
-            <div className="divide-y divide-charcoal/20">
+            <div className="divide-y divide-slate-100">
               {questions.map((q, idx) => {
                 const userVal = answers[q.id];
                 const opt = options.find((o) => o.value === userVal);
                 return (
                   <div
                     key={q.id}
-                    className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:bg-ice/20 transition-colors"
+                    className="p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 hover:bg-slate-50/60 transition-colors"
                   >
-                    <div className="space-y-1 flex-1">
-                      <div className="text-[10px] font-bold text-pencil uppercase">
-                        No. {q.order}
-                      </div>
-                      <div className="text-xs font-mono font-medium text-charcoal">
-                        "{q.statement}"
-                      </div>
+                    <div className="flex-1">
+                      <span className="text-[10px] text-slate-400 font-mono mr-2">#{q.order}</span>
+                      <span className="text-xs text-slate-800 font-normal">"{q.statement}"</span>
                     </div>
 
-                    <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
-                      <span
-                        className={`text-xs px-2.5 py-1 border border-charcoal font-bold ${
-                          opt ? "bg-canary text-charcoal" : "bg-rainbow-coral text-white"
-                        }`}
-                      >
-                        {opt ? opt.label : "Belum Dijawab"}
+                    <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
+                      <span className="text-xs px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">
+                        {opt ? opt.label : "Belum dijawab"}
                       </span>
 
                       <button
                         type="button"
                         onClick={() => handleEditQuestion(idx)}
-                        className="px-2.5 py-1 brutal-btn-secondary text-[11px] font-bold flex items-center gap-1"
+                        className="px-2 py-0.5 border border-slate-200 rounded-md hover:bg-slate-100 text-[11px] text-slate-600 flex items-center gap-1 transition-colors"
                       >
-                        <Edit3 className="w-3 h-3" />
+                        <Edit3 className="w-3 h-3 text-slate-400" />
                         <span>Ubah</span>
                       </button>
                     </div>
@@ -559,33 +476,31 @@ export default function StudentRecommendationFlowPage() {
             </div>
           </div>
 
-          <div className="flex justify-between items-center pt-2">
+          <div className="flex justify-between items-center">
             <button
               type="button"
               onClick={() => {
                 setCurrentQuestionIdx(0);
                 setStage(2);
               }}
-              className="px-4 py-2.5 brutal-btn-secondary text-xs uppercase flex items-center gap-2"
+              className="px-4 py-2 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Kembali ke Kuesioner</span>
+              <ArrowLeft className="w-4 h-4 text-slate-400" />
+              <span>Kembali</span>
             </button>
 
             <button
               type="button"
               onClick={handleCalculateRecommendation}
               disabled={submitting || answeredCount < totalQuestions}
-              className={`px-8 py-3.5 text-xs uppercase font-bold flex items-center gap-2 shadow-brutal ${
+              className={`px-6 py-2.5 rounded-lg text-xs font-semibold tracking-wide flex items-center gap-2 transition-all ${
                 answeredCount === totalQuestions
-                  ? "brutal-btn-primary bg-sky"
-                  : "bg-pencil/30 text-pencil border-2 border-pencil cursor-not-allowed"
+                  ? "bg-[#e4f222] text-slate-900 border border-[#d4e21a] hover:bg-[#d8e51b] shadow-xs"
+                  : "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
               }`}
             >
               <span>
-                {submitting
-                  ? "Memproses Rekomendasi..."
-                  : "Hitung Rekomendasi Peminatan"}
+                {submitting ? "Memproses Rekomendasi..." : "Dapatkan Hasil Rekomendasi"}
               </span>
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -593,232 +508,156 @@ export default function StudentRecommendationFlowPage() {
         </div>
       )}
 
-      {/* =========================================================================
-          STAGE 4: HASIL REKOMENDASI
-         ========================================================================= */}
+      {/* STAGE 4: HASIL REKOMENDASI (Compact & Non-Technical) */}
       {stage === 4 && result && (
-        <div className="space-y-8">
-          {/* Mandatory Official Disclaimer */}
-          <div className="bg-canary border-2 border-charcoal p-3.5 shadow-brutal-sm flex items-start gap-3">
-            <div className="p-1 bg-charcoal text-canary rounded-[2px] shrink-0 font-bold">
-              ★
-            </div>
-            <div className="text-xs font-mono font-medium text-charcoal leading-relaxed">
-              <strong>Catatan Penting:</strong> Hasil ini merupakan rekomendasi pendukung dan bukan keputusan akademik final.
-            </div>
-          </div>
+        <div className="space-y-6">
+          <DisclaimerBanner />
 
-          {/* Winner Card */}
-          <div className="brutal-card-lg p-6 sm:p-8 bg-frost border-t-8 border-t-sky flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-canary border border-charcoal text-xs font-bold uppercase shadow-brutal-sm">
-                <Award className="w-4 h-4 text-duck-orange" />
-                <span>Peminatan Terpilih (Peringkat 1)</span>
+          {/* Primary Recommendation Card */}
+          <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#e4f222] text-slate-900 rounded-md text-[11px] font-semibold">
+                <Award className="w-3.5 h-3.5" />
+                <span>Peminatan Paling Direkomendasikan</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black uppercase text-charcoal">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
                 {result.run.topSpecializationName}
               </h2>
-              <p className="text-xs text-graphite max-w-xl font-mono leading-relaxed">
-                Peminatan ini memperoleh kesesuaian tertinggi berdasarkan integrasi kesiapan akademik prasyarat, minat pribadi, dan arah preferensi karier Anda.
+              <p className="text-xs text-slate-600 max-w-xl leading-relaxed">
+                Peminatan ini memperoleh kesesuaian tertinggi berdasarkan integrasi capaian nilai mata kuliah prasyarat, minat pribadi, dan arah karier yang Anda pilih.
               </p>
             </div>
 
-            <div className="p-6 bg-cream-canvas border-2 border-charcoal text-center min-w-[180px] shadow-brutal">
-              <span className="text-[10px] uppercase font-bold text-graphite block">
-                Skor Rekomendasi
+            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-center min-w-[140px] shrink-0">
+              <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wide block">
+                Skor Kesesuaian
               </span>
-              <span className="text-4xl font-extrabold text-charcoal block my-1">
+              <span className="text-3xl font-semibold text-slate-900 font-mono block my-0.5">
                 {Number(result.run.topScore).toFixed(3)}
               </span>
-              <span className="text-[10px] px-2 py-0.5 bg-sky border border-charcoal inline-block uppercase font-bold">
+              <span className="text-[10px] px-2 py-0.5 bg-slate-900 text-white rounded font-medium inline-block">
                 Peringkat #1
               </span>
             </div>
           </div>
 
-          {/* Clean Student Ranking Table (No Technical Terms) */}
-          <div className="brutal-card p-6 space-y-4">
-            <div className="border-b-2 border-charcoal pb-3 flex justify-between items-center">
-              <div>
-                <h3 className="text-base font-bold uppercase tracking-tight">
-                  Tabel Peringkat Rekomendasi Peminatan
-                </h3>
-                <p className="text-xs text-pencil">
-                  Urutan peminatan dari skor kesesuaian tertinggi
-                </p>
-              </div>
+          {/* Simple Ranking Table */}
+          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 shadow-xs">
+            <div className="border-b border-slate-100 pb-3">
+              <h3 className="text-sm font-semibold text-slate-900">
+                Urutan Peringkat Rekomendasi Peminatan
+              </h3>
+              <p className="text-xs text-slate-500">
+                Peringkat diurutkan dari skor kesesuaian tertinggi ke terendah
+              </p>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs font-mono border-collapse">
-                <thead>
-                  <tr className="bg-chalk border-b-2 border-charcoal text-left">
-                    <th className="p-3 w-16">Peringkat</th>
-                    <th className="p-3">Nama Peminatan</th>
-                    <th className="p-3 text-right">Skor Rekomendasi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-charcoal/20">
-                  {result.details.map((item) => (
-                    <tr
-                      key={item.specializationId}
-                      className={
+            <div className="space-y-2.5 pt-1">
+              {result.details.map((item) => (
+                <div
+                  key={item.specializationId}
+                  className={`p-3.5 rounded-lg border flex items-center justify-between transition-colors ${
+                    item.rank === 1
+                      ? "bg-slate-50/80 border-slate-300"
+                      : "bg-white border-slate-200"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-semibold ${
                         item.rank === 1
-                          ? "bg-canary/20 font-bold"
-                          : "hover:bg-ice/30"
-                      }
+                          ? "bg-[#e4f222] text-slate-900"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
                     >
-                      <td className="p-3">
-                        <span
-                          className={`w-6 h-6 inline-flex items-center justify-center border border-charcoal ${
-                            item.rank === 1
-                              ? "bg-canary font-black"
-                              : "bg-frost text-graphite"
-                          }`}
-                        >
-                          {item.rank}
-                        </span>
-                      </td>
-                      <td className="p-3 font-bold text-sm">
+                      {item.rank}
+                    </span>
+                    <div>
+                      <div className="text-xs font-semibold text-slate-900">
                         {item.specializationName}
-                      </td>
-                      <td className="p-3 text-right font-black text-sm">
-                        {Number(item.finalScore).toFixed(3)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      </div>
+                      <div className="text-[11px] text-slate-400 font-mono">
+                        Kode: {item.specializationCode}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="text-xs font-mono font-semibold text-slate-900">
+                      {Number(item.finalScore).toFixed(3)}
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Collapsible Technical Details (Only shown when requested by user) */}
-          <div className="brutal-card p-6 space-y-4">
+          {/* Optional Collapsible Technical Detail (Hidden by default) */}
+          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
             <button
               type="button"
               onClick={() => setShowTechnicalDetails(!showTechnicalDetails)}
-              className="w-full flex justify-between items-center text-left"
+              className="w-full flex justify-between items-center text-left text-xs"
             >
               <div>
-                <h3 className="text-sm font-bold uppercase tracking-tight flex items-center gap-2">
-                  <span>Rincian Perhitungan Teknis (MAUT)</span>
-                </h3>
-                <p className="text-[11px] text-pencil">
-                  Buka untuk melihat matriks keputusan, utilitas, bobot kriteria, dan kontribusi
+                <span className="font-medium text-slate-700">
+                  Rincian Perhitungan Matematis (Opsional)
+                </span>
+                <p className="text-[11px] text-slate-400">
+                  Klik untuk melihat nilai komponen dan pembobotan kriteria
                 </p>
               </div>
-              <span className="p-1 border border-charcoal bg-frost">
+              <span className="p-1 rounded border border-slate-200 text-slate-500">
                 {showTechnicalDetails ? (
-                  <ChevronUp className="w-4 h-4" />
+                  <ChevronUp className="w-3.5 h-3.5" />
                 ) : (
-                  <ChevronDown className="w-4 h-4" />
+                  <ChevronDown className="w-3.5 h-3.5" />
                 )}
               </span>
             </button>
 
             {showTechnicalDetails && (
-              <div className="space-y-6 pt-4 border-t border-charcoal/20">
-                {/* Decision Matrix & Utility Table */}
-                <div className="space-y-2">
-                  <div className="text-xs font-bold uppercase text-charcoal">
-                    1. Matriks Keputusan & Utilitas (U_ij)
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-xs font-mono border-collapse">
-                      <thead>
-                        <tr className="bg-chalk border-b border-charcoal text-left">
-                          <th className="p-2.5">Alternatif</th>
-                          <th className="p-2.5 text-right">C1 (Akademik)</th>
-                          <th className="p-2.5 text-right">C2 (Minat)</th>
-                          <th className="p-2.5 text-right">C3 (Karier)</th>
-                          <th className="p-2.5 text-right">U1 (Utilitas C1)</th>
-                          <th className="p-2.5 text-right">U2 (Utilitas C2)</th>
-                          <th className="p-2.5 text-right">U3 (Utilitas C3)</th>
+              <div className="pt-4 mt-3 border-t border-slate-100 space-y-4 text-xs">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="border-b border-slate-100 text-left text-slate-400 text-[11px] font-medium">
+                        <th className="py-2 px-2">Peminatan</th>
+                        <th className="py-2 px-2 text-right">Nilai Akademik</th>
+                        <th className="py-2 px-2 text-right">Skor Minat</th>
+                        <th className="py-2 px-2 text-right">Skor Karier</th>
+                        <th className="py-2 px-2 text-right">Skor Akhir</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {result.details.map((item) => (
+                        <tr key={item.specializationId}>
+                          <td className="py-2 px-2 font-medium text-slate-800">
+                            {item.specializationName}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono text-slate-600">
+                            {Number(item.academicScore).toFixed(1)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono text-slate-600">
+                            {Number(item.interestScore).toFixed(1)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono text-slate-600">
+                            {Number(item.careerScore).toFixed(1)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono font-semibold text-slate-900">
+                            {Number(item.finalScore).toFixed(3)}
+                          </td>
                         </tr>
-                      </thead>
-                      <tbody className="divide-y divide-charcoal/20">
-                        {result.details.map((item) => (
-                          <tr key={item.specializationId} className="hover:bg-ice/20">
-                            <td className="p-2.5 font-bold">
-                              {item.specializationName} ({item.specializationCode})
-                            </td>
-                            <td className="p-2.5 text-right">
-                              {Number(item.academicScore).toFixed(1)}
-                            </td>
-                            <td className="p-2.5 text-right">
-                              {Number(item.interestScore).toFixed(1)}
-                            </td>
-                            <td className="p-2.5 text-right">
-                              {Number(item.careerScore).toFixed(1)}
-                            </td>
-                            <td className="p-2.5 text-right text-graphite">
-                              {Number(item.academicUtility).toFixed(3)}
-                            </td>
-                            <td className="p-2.5 text-right text-graphite">
-                              {Number(item.interestUtility).toFixed(3)}
-                            </td>
-                            <td className="p-2.5 text-right text-graphite">
-                              {Number(item.careerUtility).toFixed(3)}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                {/* Weighted Contribution Table */}
-                <div className="space-y-2">
-                  <div className="text-xs font-bold uppercase text-charcoal">
-                    2. Kontribusi Bobot Kriteria (w_j × U_ij)
-                  </div>
-                  <div className="p-3 bg-frost border border-charcoal text-xs font-mono space-y-1">
-                    <div>• Bobot C1 (Akademik): {(result.weights.academicWeight * 100).toFixed(0)}%</div>
-                    <div>• Bobot C2 (Minat): {(result.weights.interestWeight * 100).toFixed(0)}%</div>
-                    <div>• Bobot C3 (Karier): {(result.weights.careerWeight * 100).toFixed(0)}%</div>
-                  </div>
-
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-xs font-mono border-collapse">
-                      <thead>
-                        <tr className="bg-chalk border-b border-charcoal text-left">
-                          <th className="p-2.5">Alternatif</th>
-                          <th className="p-2.5 text-right">Kontribusi C1</th>
-                          <th className="p-2.5 text-right">Kontribusi C2</th>
-                          <th className="p-2.5 text-right">Kontribusi C3</th>
-                          <th className="p-2.5 text-right">Skor Akhir (V_i)</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-charcoal/20">
-                        {result.details.map((item) => (
-                          <tr key={item.specializationId} className="hover:bg-ice/20">
-                            <td className="p-2.5 font-bold">
-                              {item.specializationName} ({item.specializationCode})
-                            </td>
-                            <td className="p-2.5 text-right">
-                              {Number(item.academicContribution).toFixed(3)}
-                            </td>
-                            <td className="p-2.5 text-right">
-                              {Number(item.interestContribution).toFixed(3)}
-                            </td>
-                            <td className="p-2.5 text-right">
-                              {Number(item.careerContribution).toFixed(3)}
-                            </td>
-                            <td className="p-2.5 text-right font-black">
-                              {Number(item.finalScore).toFixed(3)}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
             )}
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap justify-between items-center gap-4">
+          <div className="flex flex-wrap justify-between items-center gap-3 pt-1">
             <button
               type="button"
               onClick={() => {
@@ -826,15 +665,15 @@ export default function StudentRecommendationFlowPage() {
                 setStage(1);
                 setCurrentQuestionIdx(0);
               }}
-              className="px-5 py-3 brutal-btn-secondary text-xs uppercase flex items-center gap-2"
+              className="px-4 py-2 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-2 transition-colors"
             >
-              <RefreshCw className="w-4 h-4" />
-              <span>Ulangi Alur Rekomendasi</span>
+              <RefreshCw className="w-3.5 h-3.5 text-slate-400" />
+              <span>Ulangi Perhitungan</span>
             </button>
 
             <Link
               href="/mahasiswa/riwayat"
-              className="px-6 py-3.5 brutal-btn-primary text-xs uppercase flex items-center gap-2"
+              className="px-5 py-2.5 bg-[#e4f222] text-slate-900 border border-[#d4e21a] rounded-lg hover:bg-[#d8e51b] font-semibold text-xs tracking-wide flex items-center gap-2 shadow-xs transition-all"
             >
               <span>Buka Catatan Riwayat</span>
               <ArrowRight className="w-4 h-4" />
