@@ -1,202 +1,376 @@
-# MotherDuck — Style Reference
-> crayon-coded terminal on cream paper
+# Ramp — Style Reference
+> Editorial finance desk, black-and-white pages with a single neon highlighter. A near-monochrome publication surface where one vivid chartreuse mark turns every interaction into a money signal.
 
 **Theme:** light
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-MotherDuck operates in a neo-brutalist technical-playful register: a warm cream canvas hosts monospace-first typography (Aeonik Mono) that treats every UI surface as if it were a terminal readout, and then subverts that seriousness with hand-drawn duck mascots, clouds, and crayon-bright accents. The interaction language is flat and offset — hard 2px corners, zero-blur drop shadows pushed -6px right and +6px down in #383838, and chromatic button borders that cycle through a full rainbow palette like colored pencils in a cup. Color is sparse and intentional: a sky-blue (#6fc2ff) carries all primary action weight, while saturated yellow and orange belong to illustration and marquee rhythm. The effect is a developer tool that refuses to dress like one — data infrastructure rendered as a children's notebook sketch.
+Ramp operates as a black-and-white editorial system punctuated by a single highlighter-yellow accent — the visual equivalent of a finance journal with a neon Sharpie. The interface stays nearly monochrome: warm off-white canvas, white cards, hairline gray borders, and deep near-black text. That one vivid chartreuse (#e4f222) appears only where money moves — CTAs, live counters, active states — making every action feel switched-on. Typography is a single-weight, neo-grotesque custom face (lausanne) at 400, used at large display sizes with tight leading (lineHeight ~1.0 at 64px) and positive tracking on small uppercase labels. Components are flat, hairline-bordered, and shadow-free: cards rest on borders, not shadows, with 12–16px radii; buttons are 6px-radius rectangles. Density is comfortable, rhythm is 8/12/16/24px, and motion is moderate and utility-focused rather than decorative.
 
-## Colors
+## Tokens — Colors
 
-| Name | Value | Role |
-|------|-------|------|
-| Cream Paper | `#f4efea` | Page canvas and section backgrounds — the entire site sits on this warm off-white like a notebook page |
-| Frost White | `#ffffff` | Card surfaces, nav bar, input fields, and overlay panels — clean white layered on the cream canvas |
-| Chalk Gray | `#f8f8f7` | Secondary surface for body backgrounds and subtle borders — barely-there differentiation from white |
-| Ice Wash | `#ebf9ff` | Tinted blue-white for soft button hovers and highlight washes adjacent to the primary blue |
-| Notebook Pale | `#f9fbe7` | Faint yellow-green tint used on selected/tagged surfaces for the play accent |
-| Charcoal Ink | `#383838` | Primary text, all borders, icon strokes, and the offset shadow color — the universal line color, never pure black |
-| Pencil Gray | `#a1a1a1` | Muted helper text, secondary borders, and disabled-state outlines |
-| Graphite | `#818181` | Tertiary borders and dividers, low-emphasis UI rules |
-| Soft Silver | `#c0c0c0` | Icon strokes and low-contrast border accents on illustration-adjacent elements |
-| Sky Crayon | `#6fc2ff` | Primary action fills, nav accents, and the dominant chromatic surface — the only color loud enough to carry CTAs |
-| Canary Banner | `#ffde00` | Yellow wash for highlight backgrounds, decorative bands, and soft emphasis behind content. |
-| Duck Bill Orange | `#ff9538` | Orange wash for highlight backgrounds, decorative bands, and soft emphasis behind content. Do not promote it to the primary CTA color |
-| Coral Sketch | `#f38e84` | Outlined button border variant — one slot in the rotating rainbow button-border system |
-| Peach Sketch | `#f5b161` | Outlined button border variant |
-| Mint Sketch | `#38c1b0` | Outlined button border variant |
-| Lilac Sketch | `#b291de` | Outlined button border variant |
-| Lime Sketch | `#b3c419` | Outlined button border variant |
-| Periwinkle Sketch | `#7597ee` | Outlined button border variant |
-| Slate Sketch | `#84a6bc` | Outlined button border variant |
-| Marigold Sketch | `#e1c427` | Outlined button border variant |
-| Wet Cement | `#54b4de` | Decorative illustration stroke — water/sky blue outlines in duck and cloud drawings |
-| Peach Blush | `#fdedda` | Soft warm tint for illustrated section backgrounds, never a UI control fill |
+| Name | Value | Token | Role |
+|------|-------|-------|------|
+| Highlighter Yellow | `#e4f222` | `--color-highlighter-yellow` | Primary action fill, live counters, active-state highlights — the only chromatic accent in the system, making CTAs read as switched-on |
+| Ink | `#0c0a08` | `--color-ink` | Primary text, heading fill, dark surface backgrounds — near-black with the faintest warm cast |
+| Obsidian | `#1a1919` | `--color-obsidian` | Dark panels, navigation bar, inverted sections — slightly warmer and lighter than Ink for tonal variation |
+| Paper | `#ffffff` | `--color-paper` | Card surfaces, modal panels, light fills, reversed text on dark backgrounds |
+| Bone | `#f4f2f0` | `--color-bone` | Page canvas, subtle card washes, link background hover states — warm off-white base layer |
+| Ash | `#6d6c6b` | `--color-ash` | Secondary text, hushed captions, muted labels — the 60% opacity voice of --text-primary |
+| Hairline | `#e5e7eb` | `--color-hairline` | Card borders, divider lines, structural outlines — 1px hairlines replace shadows as the elevation primitive |
+| Smoke | `#d3d3d3` | `--color-smoke` | Subtle borders, muted backgrounds, skeleton states — the 200-step in the black scale |
 
-## Typography
+## Tokens — Typography
 
-### Aeonik Mono — Universal brand face — headlines, body, nav, buttons, inputs, cards, footers. Used everywhere as the primary voice. The monospace geometry signals developer-tool credibility while the wide weight range (300–600) allows it to whisper (hero at 300) or command (nav at 600).
-- **Substitute:** JetBrains Mono, IBM Plex Mono, or Space Mono
-- **Weights:** 300, 400, 500, 600
-- **Sizes:** 11, 12, 14, 16, 18, 20, 24, 32, 40, 56
-- **Line height:** 1.00, 1.20, 1.30, 1.40, 1.60
-- **Letter spacing:** 0.0200em across all sizes — a slight positive tracking counteracts monospace's mechanical density and gives the type a more open, friendly rhythm
-
-### Inter — Secondary face for supplementary UI text, third-party embeds, and contexts where proportional letterforms read more naturally than monospace. Letter-spacing 0.0200em–0.0230em.
-- **Substitute:** system-ui, -apple-system, Segoe UI
-- **Weights:** 300, 400, 600, 700
-- **Sizes:** 12, 14, 16, 18, 20, 22, 24, 32, 44
-- **Line height:** 1.20, 1.30, 1.36, 1.37, 1.38, 1.40, 1.60
-- **Letter spacing:** 0.0200em–0.0230em
+### lausanne — Sole typeface across the entire system — headings, body, UI labels, nav, buttons, inputs. A single weight (400) forces hierarchy through size and tracking rather than weight contrast. · `--font-lausanne`
+- **Substitute:** Inter, IBM Plex Sans, or Söhne
+- **Weights:** 400
+- **Sizes:** 10px, 13px, 14px, 16px, 18px, 20px, 24px, 28px, 40px, 48px, 64px
+- **Line height:** 0.74–2.20 (tight at display, generous at caption)
+- **Letter spacing:** 0.018em at 10px (uppercase micro-labels), 0.05em at small uppercase, 0 (normal) at body and display sizes
+- **OpenType features:** `"ss01" on`
+- **Role:** Sole typeface across the entire system — headings, body, UI labels, nav, buttons, inputs. A single weight (400) forces hierarchy through size and tracking rather than weight contrast.
 
 ### Type Scale
 
-| Role | Family | Weight | Size | Line Height | Letter Spacing |
-|------|--------|--------|------|-------------|----------------|
-| caption | — | — | 11px | 1.4 | 0.22px |
-| body | — | — | 14px | 1.6 | 0.28px |
-| body-lg | — | — | 16px | 1.6 | 0.32px |
-| subheading | — | — | 18px | 1.4 | 0.36px |
-| heading-sm | — | — | 24px | 1.3 | 0.48px |
-| heading | — | — | 32px | 1.2 | 0.64px |
-| heading-lg | — | — | 40px | 1.2 | 0.8px |
-| display | — | — | 56px | 1 | 1.12px |
+| Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
+|------|--------|--------|------|-------------|----------------|-------|
+| caption | — | — | 10px | 2.2 | 0.18px | `--text-caption` |
+| body | — | — | 16px | 1.5 | — | `--text-body` |
+| subheading | — | — | 20px | 1.3 | — | `--text-subheading` |
+| heading-sm | — | — | 24px | 1.17 | — | `--text-heading-sm` |
+| heading | — | — | 28px | 1.14 | — | `--text-heading` |
+| heading-lg | — | — | 40px | 1.05 | — | `--text-heading-lg` |
+| display | — | — | 64px | 1 | — | `--text-display` |
 
-## Spacing & Layout
+## Tokens — Spacing & Shapes
 
 **Base unit:** 4px
 
 **Density:** comfortable
 
-- **Page max-width:** 1200px
-- **Section gap:** 80px
-- **Card padding:** 40px
-- **Element gap:** 8px
+### Spacing Scale
+
+| Name | Value | Token |
+|------|-------|-------|
+| 4 | 4px | `--spacing-4` |
+| 8 | 8px | `--spacing-8` |
+| 12 | 12px | `--spacing-12` |
+| 16 | 16px | `--spacing-16` |
+| 20 | 20px | `--spacing-20` |
+| 24 | 24px | `--spacing-24` |
+| 32 | 32px | `--spacing-32` |
+| 40 | 40px | `--spacing-40` |
+| 48 | 48px | `--spacing-48` |
+| 64 | 64px | `--spacing-64` |
+| 128 | 128px | `--spacing-128` |
+| 156 | 156px | `--spacing-156` |
 
 ### Border Radius
 
-- **nav:** 2px
-- **tags:** 2px
-- **cards:** 2px
-- **inputs:** 2px
-- **buttons:** 2px
+| Element | Value |
+|---------|-------|
+| tags | 6px |
+| cards | 16px |
+| inputs | 10px |
+| buttons | 6px |
+
+### Shadows
+
+| Name | Value | Token |
+|------|-------|-------|
+| subtle | `rgba(255, 255, 255, 0.6) 0px 0px 2px 0px inset` | `--shadow-subtle` |
+
+### Layout
+
+- **Page max-width:** 1200px
+- **Section gap:** 64-128px
+- **Card padding:** 20-24px
+- **Element gap:** 8px
 
 ## Components
 
-### Primary Action Button
-**Role:** Main CTA — drives signups and demo bookings
+### Primary Button (Highlighter)
+**Role:** Main CTA — 'Get started for free', 'Create report', 'See a demo'
 
-Filled sky-blue (#6fc2ff) background, #383838 1.5–2px border, #383838 text in Aeonik Mono 500 at 14px, 2px radius, padding 10px 24px, uppercase or regular case. Carries the hard offset shadow: rgb(56,56,56) -6px 6px 0px 0px. On hover, the button shifts +6px right and +6px down to 'press' into the shadow; on active, it returns to rest position.
+6px radius, #e4f222 fill, #0c0a08 text, no border, 0px vertical padding with 20px horizontal padding (text-aligned height ~44px). The only chromatic button in the system; its chartreuse fill is the highest-contrast pair against Ink text (17:1).
 
-### Secondary Outlined Button
-**Role:** Companion to primary CTA, lower-emphasis actions
+### Outlined Button
+**Role:** Secondary CTA — 'Switch in days', 'Explore Ramp Intelligence'
 
-White (#ffffff) or transparent background, #383838 2px border, #383838 text in Aeonik Mono 500 at 14px, 2px radius, padding 10px 24px, same hard offset shadow as primary. No fill — defined entirely by its border and text.
+6px radius, transparent fill, 1px Ink border, Ink text, 0px vertical / 12px horizontal padding. Used when a second action sits beside the primary without competing for attention.
 
-### Rainbow Outline Button
-**Role:** Decorative call-to-action — community links, resource tiles, social proof
+### Ghost / Link Button
+**Role:** Tertiary action — nav items, 'Read the report', inline links
 
-Cycling border colors: coral (#f38e84), peach (#f5b161), mint (#38c1b0), lilac (#b291de), lime (#b3c419), periwinkle (#7597ee), slate (#84a6bc), marigold (#e1c427). White background, #383838 text in Aeonik Mono 500 at 14px, 2px radius, 2px border, same -6px/+6px hard offset shadow. Multiple instances on a page distribute through the palette to create a pencil-cup rhythm.
+Transparent fill, no border, Ink text, 6px radius. Hover state transitions to #f4f2f0 background.
 
-### Start Free Nav Button
-**Role:** Persistent signup CTA in the top nav
+### Square Icon Button
+**Role:** Compact action — '+ New dashboard', utility toggles
 
-Sky-blue (#6fc2ff) fill, #383838 1.5px border, white (#ffffff) text in Aeonik Mono 600 at 12px, uppercase, 2px radius, padding 8px 16px. Sits flush in the top-right of the nav bar. No shadow — nav buttons are flat to keep the header lightweight.
+16px padding all sides, #f4f2f0 fill, 12px radius, Ink icon/text. Squarer feel than standard CTA; used for inline dashboard controls.
 
-### Top Navigation Bar
+### Content Card
+**Role:** Primary card surface for testimonials, feature blocks, logo grids
+
+16px radius, #ffffff fill, 1px #e5e7eb border, no shadow, 20px padding. Border replaces shadow as the elevation primitive — 17 of these are the dominant card type.
+
+### Wash Card
+**Role:** Subtle feature or stat card
+
+12px radius, #f4f2f0 fill, no border, 1px padding wrapper creates a hairline gap before content. Used for muted callouts that don't need white contrast.
+
+### Email Input
+**Role:** Hero email capture, form fields
+
+10px radius, transparent fill, 1px rgba(33,33,33,0.1) border, #0c0a08 text, 24px left padding / 16px right padding. Sits flush beside the Primary Button to form a composite CTA.
+
+### Testimonial Card
+**Role:** Customer quote with avatar and attribution
+
+16px radius, #ffffff fill, 1px #e5e7eb border, 20px padding, contains company logo badge (square), name + title in 16px lausanne 400, quote in #0c0a08 body. Arranged in horizontal scroll rows.
+
+### Live Counter Ticker
+**Role:** Scrolling metric strip ('Agents at work today', 'Expenses reviewed')
+
+Full-width #1a1919 dark band, uppercase 10px lausanne labels in Ash (#6d6c6b), metric values in Paper (#ffffff) at 14px. Numbers pulse subtly via opacity transitions.
+
+### Sticky Navigation Bar
 **Role:** Primary site navigation
 
-White (#ffffff) background, full-width, 1px solid #383838 bottom border. Logo left (orange duck + 'MotherDuck' wordmark in Aeonik Mono 600 at 16px). Center nav links: PRODUCT, COMMUNITY, COMPANY (with chevron-down carets), PRICING, DOCS, CONTACT US in Aeonik Mono 500 at 12px, #383838, 2px radius on hover states. Right: LOG IN (ghost text link) + START FREE (blue button). No sticky behavior inferred from data.
+102px total height including 40px announcement bar above. #ffffff fill, 1px bottom border, 15 interactive elements (logo, Products, Partners, Solutions, Resources, Customers, Pricing, Sign in, See a demo). Frosted-glass inset shadow rgba(255,255,255,0.6) inset 0 0 2px adds subtle top highlight.
 
-### Hero Section
-**Role:** First-screen brand statement
+### Announcement Bar
+**Role:** Top-of-page promotional strip
 
-Cream (#f4efea) canvas. Display headline 'INFRASTRUCTURE FOR ANSWERS' in Aeonik Mono 300 at 56px, #383838, fully uppercase, letter-spacing ~0.0200em, centered. Subtext in Aeonik Mono 400 at 18px, #383838, centered, max-width ~600px. Two-button row: Primary (sky-blue) + Secondary (outlined). Below: a horizontal logo strip of customer marks (AheadComputing, DG, GOODSHIP, David AI, together.ai, FinOgre) in #383838 monochrome.
+40px height, #ffffff fill, 13px centered lausanne body text with inline link 'Learn more'. Dismissible with close icon. Sits above the main nav.
 
-### Product Screenshot Frame
-**Role:** Hero and feature-section product showcase
+### Hero Product Screenshot
+**Role:** Dashboard / product visual in hero and feature sections
 
-White (#ffffff) surface framed by a 1.5–2px #383838 border and the -6px/+6px hard offset shadow. The frame contains a dark-mode product UI mock (MotherDuck AI console) with its own internal color system (dark navy, yellow badge '3 QUESTIONS LEFT!'). Hand-drawn cloud and triangle decorations float around the frame in #54b4de and #383838 strokes on the cream canvas — the contrast between flat illustration and sharp product UI is signature.
+Rounded browser-chrome frame with traffic-light dots, floating UI panels with shadow-free white fills. Contains inline Highlighter Yellow CTA buttons to bridge product-as-marketing.
 
-### Marquee Banner
-**Role:** Scrolling announcement strip between sections
+### Logo Grid Cell
+**Role:** Customer logo display in social-proof block
 
-Full-bleed canary-yellow (#ffde00) background, #383838 text in Aeonik Mono 600 at ~18–20px, uppercase, content scrolls horizontally (e.g. 'DATA WAREHOUSE + AI' repeating). No border, no shadow. Sits flush between content bands as a rhythmic visual reset.
-
-### Testimonial Quote Card
-**Role:** Social proof — executive or customer quotes
-
-Canary-yellow (#ffde00) background, #383838 2px border, 2px radius, padding 32–40px. Large open-quote glyph in #383838 at the top. Quote text in Aeonik Mono 400 at 18–20px, #383838. READ MORE link in Aeonik Mono 500, underlined, with an external-link icon. Adjacent or overlapping: a photo of the speaker with a white name-label card ('Greg Inman / CTO at Zero Health') in the bottom-left corner.
-
-### Community Tweet Card
-**Role:** Social proof — community/testimonial grid
-
-White (#ffffff) background, #383838 1.5–2px border, 2px radius, padding 24–32px. Header row: circular avatar + name (Aeonik Mono 600 at 14px) + handle (Aeonik Mono 400 at 12px, #a1a1a1) + platform icon (Twitter/LinkedIn glyph in #6fc2ff or platform color). Body text in Aeonik Mono 400 at 14px, #383838. No shadow — the border alone defines the card edge.
-
-### Text Input / Search Bar
-**Role:** Data-query input field, form fields
-
-White (#ffffff) background, #383838 1.5–2px border, 2px radius, padding 10–12px horizontal. Placeholder text in Aeonik Mono 400 at 14px, #a1a1a1. No focus ring glow — focus is shown by a thicker border or a color shift to #6fc2ff. Square-cornered submit button (sky-blue) attached on the right.
-
-### Yellow Status Badge
-**Role:** In-product annotations, notification counters
-
-Canary-yellow (#ffde00) background, #383838 1px border, 2px radius, Aeonik Mono 600 at 11–12px, #383838, uppercase, padding 4px 8px. Used inline on product mockups (e.g. '3 QUESTIONS LEFT!') to inject the brand's playful accent into the technical UI.
-
-### Hand-Drawn Illustration
-**Role:** Decorative atmosphere — ducks, clouds, triangles, speech bubbles
-
-Line-art style in #383838 and #54b4de strokes on the cream canvas, with occasional #ff9538 fills (duck bills, beaks, feet). Loose, imperfect, pencil-sketch quality — intentionally not vector-clean. Used to flank product screenshots and decorate section corners. Ducks carry speech bubbles in Aeonik Mono 500 at 12–14px.
-
-### Footer
-**Role:** Site-wide links and legal
-
-White (#ffffff) or cream (#f4efea) background, 1px #383838 top border, padding 48–64px vertical. Multi-column link grid with section headers in Aeonik Mono 600 at 14px, #383838, and links in Aeonik Mono 400 at 14px, #383838. Logo + copyright row at the bottom in Aeonik Mono 400 at 12px, #a1a1a1.
+Transparent fill, 1px #e5e7eb grid borders forming cells, centered grayscale logo. 7-column layout; last cell replaced with a dark '7 mo' Pullquote card to break the grid rhythm.
 
 ## Do's and Don'ts
 
 ### Do
-- Use Aeonik Mono (or a monospace substitute like JetBrains Mono) as the default face for every text element; reach for Inter only in third-party embed contexts.
-- Apply the hard offset shadow (rgb(56,56,56) -6px 6px 0px 0px) to every button and interactive card; the shadow is the elevation system.
-- Use Sky Crayon (#6fc2ff) as the sole filled-action color; never use the rainbow outline palette for filled CTAs.
-- Keep all border radii at 2px — the near-square corners are non-negotiable and define the system's notebook-paper feel.
-- Layer white cards and #f4efea cream backgrounds; never put a cream card on a cream background or a white card on a white background.
-- Use the rainbow outline button palette (coral, peach, mint, lilac, lime, periwinkle, slate, marigold) to distribute visual color across repeated tiles.
-- Set body and subhead text at 14–18px in Aeonik Mono 400 with 0.0200em tracking; never go below 12px for meaningful content.
+- Use lausanne at weight 400 exclusively — never introduce a bold or semibold variant; hierarchy comes from size and tracking.
+- Use #e4f222 only for primary action fills, live counters, and active states — never as a background wash or decorative accent.
+- Express card elevation with 1px #e5e7eb borders on #ffffff fills — avoid box-shadow except for the nav's inset white highlight.
+- Set display headlines at 64px / 48px / 40px with line-height ≤ 1.05 to maintain the editorial typographic voice.
+- Apply 0.018em positive letter-spacing on 10px uppercase micro-labels and metric captions.
+- Use 6px radius for buttons and tags, 10px for inputs, 12px for wash cards, and 16px for content cards.
+- Include "ss01" in font-feature-settings on every lausanne declaration to preserve the typeface's editorial character.
 
 ### Don't
-- Don't use blur or ambient shadows — every shadow is hard-edged and offset, never soft.
-- Don't introduce border radii above 2px; rounded buttons or pills break the neo-brutalist geometry.
-- Don't use pure black (#000000) for text; use #383838 Charcoal Ink for all foreground and border strokes.
-- Don't fill UI controls with the decorative palette (orange, yellow, teal); those colors are reserved for illustration and marquees.
-- Don't place a filled chromatic button and a rainbow-outline button as paired CTAs — pair one sky-blue filled with one charcoal-outlined.
-- Don't use gradient backgrounds or gradient text — the system is flat-fill only.
-- Don't use serifs, italics, or decorative display faces; the mono-or-nothing rule is structural.
-
-## Elevation
-
-- **Button (all variants):** `rgb(56, 56, 56) -6px 6px 0px 0px`
+- Don't introduce additional chromatic accent colors — the system's power depends on a single highlighter-yellow signal against monochrome.
+- Don't use bold or semibold font weights — lausanne 400 at larger sizes carries all heading hierarchy.
+- Don't apply box-shadow to content cards, modals, or panels — use 1px #e5e7eb borders instead.
+- Don't use #0c0a08 as a background fill for large sections — reserve it for text; use #1a1919 for inverted panels.
+- Don't center body text or headlines — Ramp's layout is consistently left-aligned within centered max-width containers.
+- Don't add decorative gradients, illustrations, or stock photography — the visual language is typography, product screenshots, and grayscale logos only.
+- Don't use radii outside the system: 6 / 10 / 12 / 16px — never 4px or fully rounded pill shapes on UI elements.
 
 ## Surfaces
 
-- **Cream Paper** (`#f4efea`) — Page canvas — the base layer everything sits on
-- **Frost White** (`#ffffff`) — Card and nav surfaces — clean white raised off the cream
-- **Chalk Gray** (`#f8f8f7`) — Body backgrounds and section dividers
-- **Ice Wash** (`#ebf9ff`) — Tinted highlight surfaces adjacent to sky-blue actions
-- **Canary Banner** (`#ffde00`) — Full-bleed marquee strip and highlight callouts
+| Level | Name | Value | Purpose |
+|-------|------|-------|---------|
+| 1 | Canvas | `#f4f2f0` | Page background — warm off-white sets a paper-like editorial feel |
+| 2 | Card | `#ffffff` | Standard card and content surface — pure white lifts above the Bone canvas |
+| 3 | Wash | `#f4f2f0` | Subtle secondary surface, link hover backgrounds, feature callouts |
+| 4 | Inverted | `#1a1919` | Dark panels, sticky nav, footer, hero inversion blocks |
+| 5 | Action | `#e4f222` | Accent surface for active states, live counters, high-emphasis fills |
+
+## Elevation
+
+Elevation is expressed entirely through hairline 1px borders (#e5e7eb) and surface tonal shifts (Bone → White → Inverted) rather than shadows. The one detected box-shadow is an inset white highlight on the sticky nav — a frosted-glass cue rather than a drop shadow. This deliberate flatness keeps the editorial feel intact and prevents visual noise on dense marketing surfaces.
 
 ## Imagery
 
-Illustration-dominant, no photography except executive headshots. The signature visual is hand-drawn line art: ducks, clouds, triangles, speech bubbles, and arrows sketched in #383838 and #54b4de strokes on the cream canvas, with warm orange (#ff9538) and canary-yellow (#ffde00) fills for beaks, feet, and highlight callouts. The sketch quality is intentionally imperfect — wobbly lines, uneven proportions — like a developer doodled it in a notebook. Product screenshots appear inside framed cards (white surface, 2px #383838 border, hard offset shadow) so the crisp dark-mode product UI contrasts with the loose cream-paper illustration. No lifestyle photography, no stock imagery, no abstract gradient blobs. The only photographic content is square-cropped executive portraits paired with yellow quote cards.
+Photography and lifestyle imagery are absent. The visual language is dominated by product screenshots (floating browser-chrome UI frames showing Ramp dashboards), grayscale customer logos in grid cells, and one full-bleed dark product image (a pink neon 'Stay Posted' installation) as a brand-moment card. Iconography is filled, mono-colored, and minimal — small flat UI glyphs rather than illustrated characters. Everything reads as a screenshot or a typographic statement; no decorative illustration, no stock photography, no human faces outside of testimonial avatar squares. The density is text-dominant with product UI visuals carrying the visual weight.
 
 ## Layout
 
-Centered max-width container at 1200px, full-bleed sections. The page rhythm alternates: cream hero → cream product showcase (with floating illustration decorations breaking the container edges) → full-bleed canary-yellow marquee → alternating white-card and cream-background content bands → yellow testimonial → cream community grid. Vertical section gaps are generous (64–80px). The hero is a centered text stack (headline + subtext + dual-button row) over a logo strip; subsequent sections are either 2-column text+product-screenshot splits or 3–4-column card grids (community tweets, customer logos). Hand-drawn illustrations deliberately bleed past container edges into the cream margin, breaking the grid at decorative moments. Navigation is a flat top bar, not sticky, with product/community/company dropdowns indicated by chevron carets.
+Full-bleed light canvas with max-width ~1200px centered content columns. Hero is a left-aligned typographic statement (64px headline + 24px sub + composite input+button) over a large product screenshot that bleeds to the right edge. Section rhythm alternates between light editorial bands (Bone canvas, 64–128px vertical padding) and one full-bleed dark band (#1a1919 Live Counter strip). Content arrangement is consistently left-aligned within centered max-width containers; feature blocks use 2-column text-left/visual-right pairs. Grid usage: a 7-column logo grid (customer names), a 4-column testimonial scroll grid, and stacked metric strips. Navigation is a sticky top bar (white, hairline-bordered, with a 40px announcement strip above it). The overall feel is editorial-publication: generous whitespace, tight typographic columns, and rhythmic full-bleed interruptions rather than modular card grids.
+
+## Agent Prompt Guide
+
+Quick Color Reference:
+- text: #0c0a08
+- background: #f4f2f0
+- card surface: #ffffff
+- border: #e5e7eb
+- muted text: #6d6c6b
+- primary action: #e4f222 (filled action)
+
+3-5 Example Component Prompts:
+1. Hero headline: 64px lausanne weight 400, #0c0a08, line-height 1.0, on #f4f2f0 canvas. Subhead at 24px lausanne weight 400, #6d6c6b. Composite CTA: email input (#ffffff, 10px radius, 1px rgba(33,33,33,0.1) border, 24px left padding) flush beside a Primary Button (#e4f222 fill, #0c0a08 text, 6px radius, 20px horizontal padding).
+2. Content card: #ffffff fill, 1px #e5e7eb border, 16px radius, 20px padding. 16px lausanne 400 #0c0a08 body text. No shadow — border does the elevation work.
+3. Sticky nav: #ffffff fill, 1px #e5e7eb bottom border, 102px total height (40px announcement strip + 62px nav row). Logo left, centered nav links, Sign in + Highlighter Yellow 'See a demo' button right.
+4. Live Counter strip: full-bleed #1a1919 band, uppercase 10px lausanne #6d6c6b labels, #ffffff metric values at 14px. Horizontally scrolling ticker.
+5. Outlined Button: transparent fill, 1px #0c0a08 border, #0c0a08 text, 6px radius, 0px vertical / 12px horizontal padding.
+
+## Signature Design Choices
+
+1. Single-weight typography: lausanne at 400 only — hierarchy comes from size and tracking, not bold. Headlines at 64px with line-height 1.0 feel like editorial pull-quotes, not SaaS headers.
+2. One chromatic accent rule: #e4f222 appears only on action surfaces. The page is otherwise a study in warm neutrals (Bone, Ink, Ash). This makes every chartreuse element register as 'money moving'.
+3. Hairline borders over shadows: cards use 1px #e5e7eb outlines instead of box-shadow. The single detected shadow is an inset white highlight on the nav — a frosted edge, not a drop shadow.
+4. Negative tracking on display, positive on caption: 64px headlines sit tight (lh 1.0), while 10px uppercase labels open up (ls 0.018em). The contrast between tight display and airy micro-labels defines the system's voice.
+5. Font feature 'ss01': lausanne ships with stylistic set 01 enabled — likely alternate g/t shapes that give the typeface its editorial character. Always include in CSS.
+
+## Motion Philosophy
+
+Motion is utility-focused and moderate: 0.3–0.4s durations with ease-out timing. Transitions target color, background-color, border-color, fill, and stroke — not transform or opacity theatrics. The system avoids animation as ornament; motion signals state change (hover fills, link underlines, counter increments). Backdrop blurs (25px, 12px, 8px) appear on overlays and the sticky nav for a frosted-glass cue.
 
 ## Similar Brands
 
-- **Linear** — Same monospace-as-primary typography treatment and developer-tool-meets-playful aesthetic, though Linear is dark-first where MotherDuck is light-first
-- **Vercel** — Similar use of hard offset shadows and minimal border-radius on a light canvas, with a single dominant accent color carrying primary actions
-- **Cursor** — Shares the monospace-forward typography and hand-drawn illustration accents (Cursor's doodles vs. MotherDuck's ducks) layered on a clean light canvas
-- **Replit** — Same playful developer-tool identity with crayon-bright accent palette and informal, notebook-like visual language
+- **Linear** — Same monochrome-first UI philosophy with a single vivid accent color (Linear's violet) reserved exclusively for action surfaces, and near-identical hairline-border card approach over shadows.
+- **Stripe** — Editorial-grade typography, tight display leading, generous whitespace, and a restrained palette where one accent color carries the brand's visual energy.
+- **Notion** — Warm off-white canvas with ink-black text, single-weight sans-serif feel, and a flat component vocabulary that avoids heavy shadows or gradients.
+- **Substack** — Publication-leaning layout with oversized tight-leading headlines, warm neutrals, and a deliberate flatness that reads as editorial rather than product UI.
+- **Brex** — Direct fintech competitor sharing the same high-contrast monochrome base with one neon accent for CTAs and the same hairline-border card grammar.
+
+## Quick Start
+
+### CSS Custom Properties
+
+```css
+:root {
+  /* Colors */
+  --color-highlighter-yellow: #e4f222;
+  --color-ink: #0c0a08;
+  --color-obsidian: #1a1919;
+  --color-paper: #ffffff;
+  --color-bone: #f4f2f0;
+  --color-ash: #6d6c6b;
+  --color-hairline: #e5e7eb;
+  --color-smoke: #d3d3d3;
+
+  /* Typography — Font Families */
+  --font-lausanne: 'lausanne', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography — Scale */
+  --text-caption: 10px;
+  --leading-caption: 2.2;
+  --tracking-caption: 0.18px;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --text-subheading: 20px;
+  --leading-subheading: 1.3;
+  --text-heading-sm: 24px;
+  --leading-heading-sm: 1.17;
+  --text-heading: 28px;
+  --leading-heading: 1.14;
+  --text-heading-lg: 40px;
+  --leading-heading-lg: 1.05;
+  --text-display: 64px;
+  --leading-display: 1;
+
+  /* Typography — Weights */
+  --font-weight-regular: 400;
+
+  /* Spacing */
+  --spacing-unit: 4px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-128: 128px;
+  --spacing-156: 156px;
+
+  /* Layout */
+  --page-max-width: 1200px;
+  --section-gap: 64-128px;
+  --card-padding: 20-24px;
+  --element-gap: 8px;
+
+  /* Border Radius */
+  --radius-md: 6px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  /* Named Radii */
+  --radius-tags: 6px;
+  --radius-cards: 16px;
+  --radius-inputs: 10px;
+  --radius-buttons: 6px;
+
+  /* Shadows */
+  --shadow-subtle: rgba(255, 255, 255, 0.6) 0px 0px 2px 0px inset;
+
+  /* Surfaces */
+  --surface-canvas: #f4f2f0;
+  --surface-card: #ffffff;
+  --surface-wash: #f4f2f0;
+  --surface-inverted: #1a1919;
+  --surface-action: #e4f222;
+}
+```
+
+### Tailwind v4
+
+```css
+@theme {
+  /* Colors */
+  --color-highlighter-yellow: #e4f222;
+  --color-ink: #0c0a08;
+  --color-obsidian: #1a1919;
+  --color-paper: #ffffff;
+  --color-bone: #f4f2f0;
+  --color-ash: #6d6c6b;
+  --color-hairline: #e5e7eb;
+  --color-smoke: #d3d3d3;
+
+  /* Typography */
+  --font-lausanne: 'lausanne', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography — Scale */
+  --text-caption: 10px;
+  --leading-caption: 2.2;
+  --tracking-caption: 0.18px;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --text-subheading: 20px;
+  --leading-subheading: 1.3;
+  --text-heading-sm: 24px;
+  --leading-heading-sm: 1.17;
+  --text-heading: 28px;
+  --leading-heading: 1.14;
+  --text-heading-lg: 40px;
+  --leading-heading-lg: 1.05;
+  --text-display: 64px;
+  --leading-display: 1;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-128: 128px;
+  --spacing-156: 156px;
+
+  /* Border Radius */
+  --radius-md: 6px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  /* Shadows */
+  --shadow-subtle: rgba(255, 255, 255, 0.6) 0px 0px 2px 0px inset;
+}
+```
