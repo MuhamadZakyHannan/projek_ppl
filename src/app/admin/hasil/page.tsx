@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RecommendationRun } from "@/shared/types";
-import { Search, ArrowRight, FileSpreadsheet, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
 
 export default function AdminResultsPage() {
@@ -45,15 +45,15 @@ export default function AdminResultsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="brutal-card p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-paper border border-hairline rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <span className="text-[11px] font-bold px-2 py-0.5 bg-rainbow-mint border border-charcoal uppercase">
+          <span className="text-[10px] px-2.5 py-0.5 bg-bone border border-hairline rounded-md uppercase tracking-caption text-ash font-normal">
             AUDIT & VALIDASI MAHASISWA
           </span>
-          <h1 className="text-2xl font-black uppercase tracking-tight mt-1">
+          <h1 className="text-2xl font-normal tracking-tight text-ink mt-1">
             Rekapitulasi Hasil Rekomendasi
           </h1>
-          <p className="text-xs text-graphite">
+          <p className="text-xs text-ash mt-0.5">
             Semua hasil tersimpan bersifat immutable. Admin dapat memeriksa rincian perhitungan tetapi tidak dapat mengubah skor atau ranking secara manual.
           </p>
         </div>
@@ -62,7 +62,7 @@ export default function AdminResultsPage() {
       <DisclaimerBanner />
 
       {/* Search and Filters */}
-      <div className="brutal-card p-4">
+      <div className="bg-paper border border-hairline rounded-2xl p-4">
         <form onSubmit={handleSearch} className="flex gap-3">
           <div className="relative flex-1">
             <input
@@ -70,14 +70,14 @@ export default function AdminResultsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari berdasarkan NIM, Nama Mahasiswa, atau Peminatan..."
-              className="w-full pl-9 pr-3 py-2 brutal-input text-xs font-mono"
+              className="w-full pl-9 pr-3.5 py-2.5 bg-paper border border-hairline rounded-[10px] text-xs text-ink outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors"
             />
-            <Search className="w-4 h-4 text-pencil absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-ash absolute left-3 top-3" />
           </div>
 
           <button
             type="submit"
-            className="px-5 py-2 brutal-btn-primary text-xs uppercase"
+            className="px-5 py-2.5 bg-highlighter text-ink rounded-md hover:bg-[#d8e51b] font-medium text-xs tracking-wide transition-colors"
           >
             Cari
           </button>
@@ -85,59 +85,62 @@ export default function AdminResultsPage() {
       </div>
 
       {/* Table of Results */}
-      <div className="brutal-card overflow-hidden">
-        <div className="p-4 bg-frost border-b-2 border-charcoal font-bold text-xs uppercase flex justify-between items-center">
-          <span>Daftar Rekomendasi ({total} Total)</span>
-          <span className="text-[11px] text-pencil">
+      <div className="bg-paper border border-hairline rounded-2xl overflow-hidden">
+        <div className="p-4 border-b border-hairline text-xs flex justify-between items-center text-ash">
+          <span className="text-[11px] uppercase tracking-caption text-ink font-medium">
+            Daftar Rekomendasi ({total} Total)
+          </span>
+          <span className="text-[11px]">
             Halaman {page} dari {totalPages}
           </span>
         </div>
 
         {loading ? (
-          <div className="text-center py-10 text-xs font-mono">
+          <div className="text-center py-12 text-xs text-ash">
             Memuat data rekomendasi...
           </div>
         ) : list.length === 0 ? (
-          <div className="text-center py-10 text-xs text-pencil">
-            Tidak ditemukan data rekomendasi yang cocok.
+          <div className="text-center py-12 text-xs text-ash">
+            Tidak ada riwayat rekomendasi ditemukan.
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-xs font-mono border-collapse">
+            <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="bg-chalk border-b-2 border-charcoal text-left">
-                  <th className="p-3">Waktu</th>
-                  <th className="p-3">NIM</th>
-                  <th className="p-3">Nama Mahasiswa</th>
-                  <th className="p-3">Peminatan Terpilih (Rank 1)</th>
-                  <th className="p-3 text-right">Skor Akhir (V)</th>
-                  <th className="p-3 text-right">Aksi</th>
+                <tr className="border-b border-hairline text-left text-ash text-[11px] uppercase tracking-caption">
+                  <th className="py-3 px-4 font-normal">Waktu Eksekusi</th>
+                  <th className="py-3 px-4 font-normal">Mahasiswa (NIM)</th>
+                  <th className="py-3 px-4 font-normal">Rekomendasi Utama (Rank 1)</th>
+                  <th className="py-3 px-4 text-right font-normal">Skor Akhir (V)</th>
+                  <th className="py-3 px-4 text-right font-normal">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-charcoal/20">
+              <tbody className="divide-y divide-hairline">
                 {list.map((r) => (
-                  <tr key={r.id} className="hover:bg-ice/20">
-                    <td className="p-3 text-graphite">
+                  <tr key={r.id} className="hover:bg-bone/60 transition-colors">
+                    <td className="py-3 px-4 text-ash">
                       {new Date(r.createdAt).toLocaleString("id-ID")}
                     </td>
-                    <td className="p-3 font-bold">{r.studentNim || "-"}</td>
-                    <td className="p-3">{r.studentName || "Mahasiswa"}</td>
-                    <td className="p-3 font-bold">
-                      <span className="px-2 py-0.5 bg-canary border border-charcoal text-[10px] mr-2">
+                    <td className="py-3 px-4 text-ink">
+                      <div>{r.studentName || "Mahasiswa"}</div>
+                      <div className="text-[11px] text-ash font-mono">{r.studentNim || "-"}</div>
+                    </td>
+                    <td className="py-3 px-4 text-ink">
+                      <span className="px-2 py-0.5 bg-highlighter text-ink rounded-md inline-block mr-2 text-[10px] font-medium">
                         {r.topSpecializationCode}
                       </span>
-                      {r.topSpecializationName}
+                      <span>{r.topSpecializationName}</span>
                     </td>
-                    <td className="p-3 text-right font-bold text-sm">
+                    <td className="py-3 px-4 text-right font-mono text-ink text-sm">
                       {Number(r.topScore).toFixed(3)}
                     </td>
-                    <td className="p-3 text-right">
+                    <td className="py-3 px-4 text-right">
                       <Link
                         href={`/admin/hasil/${r.id}`}
-                        className="px-3 py-1 bg-frost border border-charcoal hover:bg-sky text-xs font-bold inline-flex items-center gap-1"
+                        className="px-3 py-1 bg-paper border border-hairline rounded-md hover:bg-bone text-xs text-ink inline-flex items-center gap-1 transition-colors"
                       >
-                        <span>Rincian</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>Audit Perhitungan</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-ash" />
                       </Link>
                     </td>
                   </tr>
@@ -147,30 +150,32 @@ export default function AdminResultsPage() {
           </div>
         )}
 
-        {/* Pagination Controls */}
-        <div className="p-4 bg-frost border-t border-charcoal/20 flex justify-between items-center text-xs">
-          <button
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page <= 1}
-            className="px-3 py-1 brutal-btn-secondary text-xs flex items-center gap-1 disabled:opacity-50"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" />
-            <span>Sebelumnya</span>
-          </button>
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="p-4 border-t border-hairline flex justify-between items-center text-xs">
+            <button
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page <= 1}
+              className="px-3 py-1.5 bg-paper border border-hairline rounded-md hover:bg-bone disabled:opacity-40 flex items-center gap-1 text-ink transition-colors"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span>Sebelumnya</span>
+            </button>
 
-          <span className="text-pencil">
-            Halaman {page} dari {totalPages}
-          </span>
+            <span className="text-[11px] text-ash">
+              {page} / {totalPages}
+            </span>
 
-          <button
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page >= totalPages}
-            className="px-3 py-1 brutal-btn-secondary text-xs flex items-center gap-1 disabled:opacity-50"
-          >
-            <span>Selanjutnya</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page >= totalPages}
+              className="px-3 py-1.5 bg-paper border border-hairline rounded-md hover:bg-bone disabled:opacity-40 flex items-center gap-1 text-ink transition-colors"
+            >
+              <span>Selanjutnya</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

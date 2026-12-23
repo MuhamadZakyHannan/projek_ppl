@@ -8,8 +8,6 @@ import {
   Sliders,
   FileSpreadsheet,
   ArrowRight,
-  ShieldCheck,
-  Award,
 } from "lucide-react";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
 
@@ -49,22 +47,22 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Admin Header */}
-      <div className="brutal-card p-6 sm:p-8 bg-frost flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="space-y-1">
-          <div className="inline-block px-2 py-0.5 bg-canary border border-charcoal text-[11px] font-bold uppercase">
+      <div className="bg-paper border border-hairline rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+        <div className="space-y-2">
+          <div className="inline-block px-2.5 py-0.5 bg-bone border border-hairline rounded-md text-[10px] text-ash uppercase tracking-caption font-normal">
             PANEL KONTROL ADMINISTRATOR
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black uppercase">
+          <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-ink">
             Dashboard Program Studi
           </h1>
-          <p className="text-xs text-graphite font-mono">
+          <p className="text-xs text-ash">
             Kelola master data alternatif, mata kuliah relevan, konfigurasi bobot MAUT, dan pantau rekapitulasi rekomendasi.
           </p>
         </div>
 
         <Link
           href="/admin/hasil"
-          className="px-5 py-3 brutal-btn-primary flex items-center gap-2 text-xs uppercase shrink-0"
+          className="px-5 py-2.5 bg-highlighter text-ink rounded-md hover:bg-[#d8e51b] font-medium text-xs tracking-wide flex items-center gap-2 shrink-0 transition-colors"
         >
           <span>Lihat Rekap Hasil</span>
           <ArrowRight className="w-4 h-4" />
@@ -75,40 +73,40 @@ export default function AdminDashboardPage() {
 
       {/* Metric Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="brutal-card p-5 space-y-2 border-t-8 border-t-sky">
-          <div className="flex justify-between items-center text-xs text-graphite font-bold uppercase">
+        <div className="bg-paper border border-hairline rounded-2xl p-6 space-y-2">
+          <div className="flex justify-between items-center text-[10px] text-ash uppercase tracking-caption">
             <span>Alternatif Peminatan</span>
-            <Layers className="w-4 h-4 text-sky" />
+            <Layers className="w-4 h-4 text-ash" />
           </div>
-          <div className="text-3xl font-extrabold">{stats.specializations}</div>
-          <p className="text-[11px] text-pencil">A1, A2, A3 terdaftar</p>
+          <div className="text-3xl font-normal text-ink">{stats.specializations}</div>
+          <p className="text-[11px] text-ash">A1, A2, A3 terdaftar aktif</p>
         </div>
 
-        <div className="brutal-card p-5 space-y-2 border-t-8 border-t-duck-orange">
-          <div className="flex justify-between items-center text-xs text-graphite font-bold uppercase">
+        <div className="bg-paper border border-hairline rounded-2xl p-6 space-y-2">
+          <div className="flex justify-between items-center text-[10px] text-ash uppercase tracking-caption">
             <span>Mata Kuliah Terhubung</span>
-            <BookOpen className="w-4 h-4 text-duck-orange" />
+            <BookOpen className="w-4 h-4 text-ash" />
           </div>
-          <div className="text-3xl font-extrabold">{stats.courses}</div>
-          <p className="text-[11px] text-pencil">Pemetaan prasyarat akademik</p>
+          <div className="text-3xl font-normal text-ink">{stats.courses}</div>
+          <p className="text-[11px] text-ash">Pemetaan prasyarat akademik C1</p>
         </div>
 
-        <div className="brutal-card p-5 space-y-2 border-t-8 border-t-rainbow-mint">
-          <div className="flex justify-between items-center text-xs text-graphite font-bold uppercase">
+        <div className="bg-paper border border-hairline rounded-2xl p-6 space-y-2">
+          <div className="flex justify-between items-center text-[10px] text-ash uppercase tracking-caption">
             <span>Konfigurasi Bobot</span>
-            <Sliders className="w-4 h-4 text-rainbow-mint" />
+            <Sliders className="w-4 h-4 text-ash" />
           </div>
-          <div className="text-sm font-bold truncate mt-2">{stats.activeWeight}</div>
-          <p className="text-[11px] text-pencil">Versi aktif terverifikasi</p>
+          <div className="text-sm font-normal text-ink truncate mt-2">{stats.activeWeight}</div>
+          <p className="text-[11px] text-ash">Versi aktif terverifikasi</p>
         </div>
 
-        <div className="brutal-card p-5 space-y-2 border-t-8 border-t-canary">
-          <div className="flex justify-between items-center text-xs text-graphite font-bold uppercase">
+        <div className="bg-paper border border-hairline rounded-2xl p-6 space-y-2">
+          <div className="flex justify-between items-center text-[10px] text-ash uppercase tracking-caption">
             <span>Total Rekomendasi</span>
-            <FileSpreadsheet className="w-4 h-4 text-charcoal" />
+            <FileSpreadsheet className="w-4 h-4 text-ash" />
           </div>
-          <div className="text-3xl font-extrabold">{stats.recommendations}</div>
-          <p className="text-[11px] text-pencil">Eksekusi tersimpan mahasiswa</p>
+          <div className="text-3xl font-normal text-ink">{stats.recommendations}</div>
+          <p className="text-[11px] text-ash">Eksekusi tersimpan mahasiswa</p>
         </div>
       </div>
 
@@ -116,66 +114,66 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Link
           href="/admin/alternatif"
-          className="brutal-card p-6 hover:bg-ice/20 transition-colors flex items-center justify-between group"
+          className="bg-paper border border-hairline rounded-2xl p-6 hover:border-ink/30 transition-colors flex items-center justify-between group"
         >
           <div className="space-y-1">
-            <span className="text-xs font-bold text-sky uppercase">
+            <span className="text-[10px] uppercase tracking-caption text-ash">
               MASTER DATA
             </span>
-            <h3 className="text-lg font-bold">Kelola Alternatif Peminatan</h3>
-            <p className="text-xs text-graphite">
+            <h3 className="text-base font-normal text-ink">Kelola Alternatif Peminatan</h3>
+            <p className="text-xs text-ash">
               Tambah peminatan, edit nama, dan atur status aktif/non-aktif tanpa menghapus data historis.
             </p>
           </div>
-          <ArrowRight className="w-5 h-5 text-pencil group-hover:text-charcoal group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-ash group-hover:text-ink group-hover:translate-x-1 transition-all" />
         </Link>
 
         <Link
           href="/admin/mata-kuliah"
-          className="brutal-card p-6 hover:bg-ice/20 transition-colors flex items-center justify-between group"
+          className="bg-paper border border-hairline rounded-2xl p-6 hover:border-ink/30 transition-colors flex items-center justify-between group"
         >
           <div className="space-y-1">
-            <span className="text-xs font-bold text-duck-orange uppercase">
+            <span className="text-[10px] uppercase tracking-caption text-ash">
               PEMETAAN KURIKULUM
             </span>
-            <h3 className="text-lg font-bold">Kelola Mata Kuliah & Relasi</h3>
-            <p className="text-xs text-graphite">
+            <h3 className="text-base font-normal text-ink">Kelola Mata Kuliah & Relasi</h3>
+            <p className="text-xs text-ash">
               Hubungkan mata kuliah dengan peminatan terkait sebagai dasar penentuan skor kriteria C1.
             </p>
           </div>
-          <ArrowRight className="w-5 h-5 text-pencil group-hover:text-charcoal group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-ash group-hover:text-ink group-hover:translate-x-1 transition-all" />
         </Link>
 
         <Link
           href="/admin/bobot"
-          className="brutal-card p-6 hover:bg-ice/20 transition-colors flex items-center justify-between group"
+          className="bg-paper border border-hairline rounded-2xl p-6 hover:border-ink/30 transition-colors flex items-center justify-between group"
         >
           <div className="space-y-1">
-            <span className="text-xs font-bold text-rainbow-coral uppercase">
+            <span className="text-[10px] uppercase tracking-caption text-ash">
               PARAMETER KEPUTUSAN
             </span>
-            <h3 className="text-lg font-bold">Konfigurasi Bobot MAUT</h3>
-            <p className="text-xs text-graphite">
+            <h3 className="text-base font-normal text-ink">Konfigurasi Bobot MAUT</h3>
+            <p className="text-xs text-ash">
               Buat versi konfigurasi bobot baru dengan validasi total 1.00 (100%) dan catat jejak audit aktivasi.
             </p>
           </div>
-          <ArrowRight className="w-5 h-5 text-pencil group-hover:text-charcoal group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-ash group-hover:text-ink group-hover:translate-x-1 transition-all" />
         </Link>
 
         <Link
           href="/admin/hasil"
-          className="brutal-card p-6 hover:bg-ice/20 transition-colors flex items-center justify-between group"
+          className="bg-paper border border-hairline rounded-2xl p-6 hover:border-ink/30 transition-colors flex items-center justify-between group"
         >
           <div className="space-y-1">
-            <span className="text-xs font-bold text-rainbow-mint uppercase">
+            <span className="text-[10px] uppercase tracking-caption text-ash">
               VALIDASI & AUDIT
             </span>
-            <h3 className="text-lg font-bold">Rekapitulasi Hasil Rekomendasi</h3>
-            <p className="text-xs text-graphite">
+            <h3 className="text-base font-normal text-ink">Rekapitulasi Hasil Rekomendasi</h3>
+            <p className="text-xs text-ash">
               Cari rekomendasi mahasiswa berdasarkan NIM atau nama, serta buka rincian perhitungan matematis.
             </p>
           </div>
-          <ArrowRight className="w-5 h-5 text-pencil group-hover:text-charcoal group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-ash group-hover:text-ink group-hover:translate-x-1 transition-all" />
         </Link>
       </div>
     </div>
