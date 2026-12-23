@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Course, Specialization, SpecializationCourseMapping } from "@/shared/types";
-import { Plus, Check, Link2, BookOpen } from "lucide-react";
+import { Plus, Link2 } from "lucide-react";
 
 export default function AdminCoursesPage() {
   const [courses, setCourses] = useState<Course[]>([]);
@@ -124,23 +124,24 @@ export default function AdminCoursesPage() {
 
   return (
     <div className="space-y-8">
-      <div className="brutal-card p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-paper border border-hairline rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <span className="text-[11px] font-bold px-2 py-0.5 bg-duck-orange border border-charcoal uppercase">
+          <span className="text-[10px] px-2.5 py-0.5 bg-bone border border-hairline rounded-md uppercase tracking-caption text-ash font-normal">
             KURIKULUM & PRASYARAT
           </span>
-          <h1 className="text-2xl font-black uppercase tracking-tight mt-1">
+          <h1 className="text-2xl font-normal tracking-tight text-ink mt-1">
             Mata Kuliah & Pemetaan Peminatan
           </h1>
-          <p className="text-xs text-graphite">
+          <p className="text-xs text-ash mt-0.5">
             Mata kuliah yang dihubungkan ke suatu peminatan akan menjadi dasar perhitungan rata-rata skor Kriteria C1 (Akademik Relevan).
           </p>
         </div>
       </div>
 
       {error && (
-        <div className="p-3 bg-rainbow-coral/20 border-2 border-charcoal text-xs font-semibold">
-          ⚠ {error}
+        <div className="p-3.5 bg-bone border border-hairline rounded-xl text-xs text-ink flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span>
+          <span>{error}</span>
         </div>
       )}
 
@@ -148,15 +149,15 @@ export default function AdminCoursesPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Left Column: Courses list and creation */}
         <div className="space-y-6">
-          <div className="brutal-card p-6 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-tight flex items-center gap-2">
-              <Plus className="w-4 h-4 text-duck-orange" />
+          <div className="bg-paper border border-hairline rounded-2xl p-6 space-y-4">
+            <h3 className="text-sm font-normal uppercase tracking-caption text-ash flex items-center gap-2">
+              <Plus className="w-4 h-4 text-ink" />
               <span>Tambah Mata Kuliah Baru</span>
             </h3>
 
             <form onSubmit={handleAddCourse} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold mb-1">
+                <label className="block text-[11px] uppercase tracking-caption text-ash mb-1.5 font-normal">
                   Kode Mata Kuliah (Contoh: SI401)
                 </label>
                 <input
@@ -164,13 +165,13 @@ export default function AdminCoursesPage() {
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
                   placeholder="SI401"
-                  className="w-full px-3 py-2 brutal-input text-xs font-bold uppercase"
+                  className="w-full px-3.5 py-2.5 bg-paper border border-hairline rounded-[10px] text-xs text-ink font-mono uppercase outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold mb-1">
+                <label className="block text-[11px] uppercase tracking-caption text-ash mb-1.5 font-normal">
                   Nama Mata Kuliah
                 </label>
                 <input
@@ -178,7 +179,7 @@ export default function AdminCoursesPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Contoh: Tata Kelola TI Enterprise"
-                  className="w-full px-3 py-2 brutal-input text-xs"
+                  className="w-full px-3.5 py-2.5 bg-paper border border-hairline rounded-[10px] text-xs text-ink outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors"
                   required
                 />
               </div>
@@ -186,7 +187,7 @@ export default function AdminCoursesPage() {
               <button
                 type="submit"
                 disabled={submittingCourse}
-                className="w-full py-2.5 brutal-btn-primary text-xs uppercase"
+                className="w-full py-2.5 bg-highlighter text-ink rounded-md hover:bg-[#d8e51b] font-medium text-xs tracking-wide transition-colors disabled:opacity-50"
               >
                 {submittingCourse ? "Menyimpan..." : "+ Tambah Mata Kuliah"}
               </button>
@@ -194,37 +195,35 @@ export default function AdminCoursesPage() {
           </div>
 
           {/* List of Courses */}
-          <div className="brutal-card overflow-hidden">
-            <div className="p-4 bg-frost border-b-2 border-charcoal font-bold text-xs uppercase flex justify-between items-center">
+          <div className="bg-paper border border-hairline rounded-2xl overflow-hidden">
+            <div className="p-4 border-b border-hairline text-xs font-normal uppercase tracking-caption text-ash flex justify-between items-center">
               <span>Daftar Mata Kuliah ({courses.length})</span>
             </div>
 
             <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
-              <table className="w-full text-xs font-mono border-collapse">
-                <thead className="sticky top-0 bg-chalk border-b border-charcoal">
-                  <tr className="text-left">
-                    <th className="p-3">Kode</th>
-                    <th className="p-3">Nama Mata Kuliah</th>
-                    <th className="p-3 text-right">Status</th>
+              <table className="w-full text-xs border-collapse">
+                <thead className="sticky top-0 bg-bone border-b border-hairline">
+                  <tr className="text-left text-ash text-[11px] uppercase tracking-caption">
+                    <th className="py-2.5 px-4 font-normal">Kode</th>
+                    <th className="py-2.5 px-4 font-normal">Nama Mata Kuliah</th>
+                    <th className="py-2.5 px-4 text-right font-normal">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-charcoal/20">
+                <tbody className="divide-y divide-hairline">
                   {courses.map((c) => (
-                    <tr key={c.id} className="hover:bg-ice/20">
-                      <td className="p-3 font-bold">{c.code}</td>
-                      <td className="p-3">{c.name}</td>
-                      <td className="p-3 text-right">
+                    <tr key={c.id} className="hover:bg-bone/60 transition-colors">
+                      <td className="py-2.5 px-4 font-mono text-ink">{c.code}</td>
+                      <td className="py-2.5 px-4 text-ink">{c.name}</td>
+                      <td className="py-2.5 px-4 text-right">
                         <button
-                          onClick={() =>
-                            handleToggleCourseActive(c.id, c.isActive)
-                          }
-                          className={`text-[10px] px-2 py-0.5 border border-charcoal font-bold uppercase ${
+                          onClick={() => handleToggleCourseActive(c.id, c.isActive)}
+                          className={`text-[10px] px-2 py-0.5 rounded-md uppercase tracking-caption transition-colors ${
                             c.isActive
-                              ? "bg-canary hover:bg-rainbow-coral hover:text-white"
-                              : "bg-pencil text-white hover:bg-sky"
+                              ? "bg-bone text-ink border border-hairline hover:bg-hairline/60"
+                              : "bg-bone text-ash"
                           }`}
                         >
-                          {c.isActive ? "AKTIF" : "OFF"}
+                          {c.isActive ? "Aktif" : "Nonaktif"}
                         </button>
                       </td>
                     </tr>
@@ -236,27 +235,25 @@ export default function AdminCoursesPage() {
         </div>
 
         {/* Right Column: Specialization Course Mapping Editor */}
-        <div className="brutal-card p-6 space-y-5">
-          <div className="border-b-2 border-charcoal pb-3 flex justify-between items-center">
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-tight flex items-center gap-2">
-                <Link2 className="w-4 h-4 text-sky" />
-                <span>Pengaturan Hubungan Mata Kuliah & Peminatan</span>
-              </h3>
-              <p className="text-[11px] text-pencil">
-                Tentukan mata kuliah mana saja yang menentukan skor akademik C1
-              </p>
-            </div>
+        <div className="bg-paper border border-hairline rounded-2xl p-6 space-y-5">
+          <div className="border-b border-hairline pb-4">
+            <h3 className="text-sm font-normal uppercase tracking-caption text-ash flex items-center gap-2">
+              <Link2 className="w-4 h-4 text-ink" />
+              <span>Pengaturan Hubungan Mata Kuliah & Peminatan</span>
+            </h3>
+            <p className="text-xs text-ash mt-0.5">
+              Tentukan mata kuliah mana saja yang menentukan skor akademik C1
+            </p>
           </div>
 
           <div>
-            <label className="block text-xs font-bold mb-1">
+            <label className="block text-[11px] uppercase tracking-caption text-ash mb-1.5 font-normal">
               Pilih Alternatif Peminatan:
             </label>
             <select
               value={selectedSpec}
               onChange={(e) => setSelectedSpec(e.target.value)}
-              className="w-full p-2.5 brutal-input text-xs font-bold"
+              className="w-full px-3 py-2 bg-paper border border-hairline rounded-[10px] text-xs text-ink outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors"
             >
               {specializations.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -267,31 +264,31 @@ export default function AdminCoursesPage() {
           </div>
 
           <div className="space-y-2">
-            <div className="flex justify-between items-center text-xs font-bold">
-              <span>Centang Mata Kuliah Relevan:</span>
-              <span className="text-[11px] text-pencil">
-                Terpilih: {selectedCourseIds.length} mata kuliah
+            <div className="flex justify-between items-center text-xs">
+              <span className="text-[11px] uppercase tracking-caption text-ash">Centang Mata Kuliah Relevan:</span>
+              <span className="text-[11px] text-ash">
+                Terpilih: <strong className="text-ink font-normal">{selectedCourseIds.length}</strong> mata kuliah
               </span>
             </div>
 
-            <div className="border-2 border-charcoal max-h-[300px] overflow-y-auto divide-y divide-charcoal/20 bg-frost">
+            <div className="border border-hairline rounded-xl max-h-[300px] overflow-y-auto divide-y divide-hairline bg-paper">
               {courses.map((c) => {
                 const checked = selectedCourseIds.includes(c.id);
                 return (
                   <label
                     key={c.id}
-                    className={`flex items-center gap-3 p-2.5 text-xs font-mono cursor-pointer transition-colors ${
-                      checked ? "bg-ice" : "hover:bg-chalk"
+                    className={`flex items-center gap-3 p-2.5 text-xs cursor-pointer transition-colors ${
+                      checked ? "bg-bone" : "hover:bg-bone/40"
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => handleCheckboxCourse(c.id)}
-                      className="w-4 h-4 rounded-[2px] border-2 border-charcoal"
+                      className="w-4 h-4 rounded-[4px] border-hairline text-ink accent-ink"
                     />
-                    <span className="font-bold text-charcoal">{c.code}</span>
-                    <span className="text-graphite">{c.name}</span>
+                    <span className="font-mono text-ink text-[11px]">{c.code}</span>
+                    <span className="text-ash">{c.name}</span>
                   </label>
                 );
               })}
@@ -301,7 +298,7 @@ export default function AdminCoursesPage() {
           <button
             onClick={handleSaveMapping}
             disabled={savingMapping || !selectedSpec}
-            className="w-full py-3 brutal-btn-primary text-xs uppercase font-bold flex items-center justify-center gap-2"
+            className="w-full py-2.5 bg-highlighter text-ink rounded-md hover:bg-[#d8e51b] font-medium text-xs tracking-wide transition-colors disabled:opacity-50"
           >
             <span>
               {savingMapping

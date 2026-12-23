@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { Specialization } from "@/shared/types";
-import { Plus, Check, X, ShieldAlert, Layers } from "lucide-react";
+import { Plus, Check, X } from "lucide-react";
 
 export default function AdminSpecializationsPage() {
   const [list, setList] = useState<Specialization[]>([]);
@@ -67,58 +66,59 @@ export default function AdminSpecializationsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="brutal-card p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-paper border border-hairline rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <span className="text-[11px] font-bold px-2 py-0.5 bg-sky border border-charcoal uppercase">
+          <span className="text-[10px] px-2.5 py-0.5 bg-bone border border-hairline rounded-md uppercase tracking-caption text-ash font-normal">
             MASTER DATA ALTERNATIF
           </span>
-          <h1 className="text-2xl font-black uppercase tracking-tight mt-1">
+          <h1 className="text-2xl font-normal tracking-tight text-ink mt-1">
             Pengelolaan Alternatif Peminatan
           </h1>
-          <p className="text-xs text-graphite">
+          <p className="text-xs text-ash mt-0.5">
             Alternatif yang memiliki riwayat perhitungan tidak boleh dihapus secara permanen untuk menjaga integritas historis.
           </p>
         </div>
       </div>
 
       {error && (
-        <div className="p-3 bg-rainbow-coral/20 border-2 border-charcoal text-xs text-charcoal font-semibold">
-          ⚠ {error}
+        <div className="p-3.5 bg-bone border border-hairline rounded-xl text-xs text-ink flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span>
+          <span>{error}</span>
         </div>
       )}
 
       {/* Form Tambah Alternatif */}
-      <div className="brutal-card p-6 space-y-4">
-        <h3 className="text-sm font-bold uppercase tracking-tight flex items-center gap-2">
-          <Plus className="w-4 h-4 text-duck-orange" />
+      <div className="bg-paper border border-hairline rounded-2xl p-6 space-y-4">
+        <h3 className="text-sm font-normal uppercase tracking-caption text-ash flex items-center gap-2">
+          <Plus className="w-4 h-4 text-ink" />
           <span>Tambah Alternatif Peminatan Baru</span>
         </h3>
 
         <form onSubmit={handleAdd} className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
           <div>
-            <label className="block text-xs font-bold text-charcoal mb-1">
+            <label className="block text-[11px] uppercase tracking-caption text-ash mb-1.5 font-normal">
               Kode Alternatif (Contoh: A4)
             </label>
             <input
               type="text"
               value={code}
-              onChange={(e) => setCode(e.target.value)}
+              onChange={(e) => setCode(e.target.value.toUpperCase())}
               placeholder="A4"
-              className="w-full px-3 py-2 brutal-input text-xs font-bold uppercase"
+              className="w-full px-3.5 py-2.5 bg-paper border border-hairline rounded-[10px] text-xs text-ink font-mono outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-charcoal mb-1">
-              Nama Peminatan
+            <label className="block text-[11px] uppercase tracking-caption text-ash mb-1.5 font-normal">
+              Nama Bidang Peminatan
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Keamanan Siber"
-              className="w-full px-3 py-2 brutal-input text-xs"
+              className="w-full px-3.5 py-2.5 bg-paper border border-hairline rounded-[10px] text-xs text-ink outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors"
               required
             />
           </div>
@@ -126,62 +126,60 @@ export default function AdminSpecializationsPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="py-2.5 px-4 brutal-btn-primary text-xs uppercase flex items-center justify-center gap-2"
+            className="w-full py-2.5 bg-highlighter text-ink rounded-md hover:bg-[#d8e51b] font-medium text-xs tracking-wide transition-colors disabled:opacity-50"
           >
-            <Plus className="w-4 h-4" />
-            <span>{submitting ? "Menyimpan..." : "Tambah Alternatif"}</span>
+            {submitting ? "Menyimpan..." : "+ Tambah Alternatif"}
           </button>
         </form>
       </div>
 
-      {/* Table of Alternatives */}
-      <div className="brutal-card overflow-hidden">
-        <div className="p-4 bg-frost border-b-2 border-charcoal font-bold text-xs uppercase flex justify-between items-center">
-          <span>Daftar Alternatif Terdaftar ({list.length})</span>
-          <span className="text-[11px] text-pencil">Status Aktif / Non-Aktif</span>
+      {/* Tabel Alternatif */}
+      <div className="bg-paper border border-hairline rounded-2xl overflow-hidden">
+        <div className="p-4 border-b border-hairline text-xs font-normal uppercase tracking-caption text-ash">
+          Daftar Master Alternatif
         </div>
 
         {loading ? (
-          <div className="p-8 text-center text-xs font-mono">Memuat alternatif...</div>
+          <div className="text-center py-12 text-xs text-ash">
+            Memuat daftar alternatif...
+          </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-xs font-mono border-collapse">
+            <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="bg-chalk border-b-2 border-charcoal text-left">
-                  <th className="p-3.5">Kode</th>
-                  <th className="p-3.5">Nama Alternatif Peminatan</th>
-                  <th className="p-3.5 text-center">Status</th>
-                  <th className="p-3.5 text-right">Aksi</th>
+                <tr className="border-b border-hairline text-left text-ash text-[11px] uppercase tracking-caption">
+                  <th className="py-3 px-4 font-normal">Kode</th>
+                  <th className="py-3 px-4 font-normal">Nama Alternatif Peminatan</th>
+                  <th className="py-3 px-4 font-normal">Status</th>
+                  <th className="py-3 px-4 text-right font-normal">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-charcoal/20">
-                {list.map((alt) => (
-                  <tr key={alt.id} className="hover:bg-ice/20">
-                    <td className="p-3.5 font-bold">
-                      <span className="px-2 py-0.5 bg-frost border border-charcoal">
-                        {alt.code}
+              <tbody className="divide-y divide-hairline">
+                {list.map((item) => (
+                  <tr key={item.id} className="hover:bg-bone/60 transition-colors">
+                    <td className="py-3 px-4">
+                      <span className="px-2 py-0.5 bg-bone border border-hairline rounded-md text-[11px] font-mono text-ink">
+                        {item.code}
                       </span>
                     </td>
-                    <td className="p-3.5 font-bold">{alt.name}</td>
-                    <td className="p-3.5 text-center">
+                    <td className="py-3 px-4 text-ink font-normal">{item.name}</td>
+                    <td className="py-3 px-4">
                       <span
-                        className={`text-[10px] px-2 py-0.5 border border-charcoal font-bold uppercase ${
-                          alt.isActive ? "bg-canary text-charcoal" : "bg-pencil text-white"
+                        className={`px-2 py-0.5 rounded-md text-[10px] uppercase tracking-caption font-normal ${
+                          item.isActive
+                            ? "bg-bone text-ink border border-hairline"
+                            : "bg-bone text-ash"
                         }`}
                       >
-                        {alt.isActive ? "AKTIF" : "NON-AKTIF"}
+                        {item.isActive ? "Aktif" : "Non-Aktif"}
                       </span>
                     </td>
-                    <td className="p-3.5 text-right">
+                    <td className="py-3 px-4 text-right">
                       <button
-                        onClick={() => handleToggle(alt.id, alt.isActive)}
-                        className={`px-3 py-1 border border-charcoal text-[11px] font-bold ${
-                          alt.isActive
-                            ? "bg-frost hover:bg-rainbow-coral hover:text-white"
-                            : "bg-frost hover:bg-sky"
-                        }`}
+                        onClick={() => handleToggle(item.id, item.isActive)}
+                        className="px-3 py-1 bg-paper border border-hairline rounded-md hover:bg-bone text-[11px] text-ink transition-colors"
                       >
-                        {alt.isActive ? "Non-Aktifkan" : "Aktifkan"}
+                        {item.isActive ? "Nonaktifkan" : "Aktifkan"}
                       </button>
                     </td>
                   </tr>
