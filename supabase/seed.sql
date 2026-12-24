@@ -53,3 +53,31 @@ INSERT INTO public.weight_configurations (id, academic_weight, interest_weight, 
 VALUES
     ('w0000000-0000-0000-0000-000000000001', 0.50, 0.30, 0.20, true, now())
 ON CONFLICT DO NOTHING;
+
+-- 5. Seed Users & Profiles (Tabel Database Pengguna)
+-- 1. Muhamad Zaky Hannan Alim (NIM: A12.2023.06974) [Akun Uji Coba Demo Mahasiswa]
+-- 2. Valentino Arizona Putra (NIM: A12.2023.06995)
+-- 3. Edifto Putra Leksmana (NIM: A12.2023.07009)
+-- 4. Muhamad Ghifar Itqilah (NIM: A12.2023.07014)
+-- 5. Rizky Hanggoro (NIM: A12.2023.07020)
+-- 6. Koordinator Program Studi (Admin)
+INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+VALUES
+    ('11111111-0001-0000-0000-000000000001', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'zaky@kampus.ac.id', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Muhamad Zaky Hannan Alim"}', now(), now()),
+    ('11111111-0002-0000-0000-000000000002', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'valentino@kampus.ac.id', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Valentino Arizona Putra"}', now(), now()),
+    ('11111111-0003-0000-0000-000000000003', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'edifto@kampus.ac.id', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Edifto Putra Leksmana"}', now(), now()),
+    ('11111111-0004-0000-0000-000000000004', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'ghifar@kampus.ac.id', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Muhamad Ghifar Itqilah"}', now(), now()),
+    ('11111111-0005-0000-0000-000000000005', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'rizky@kampus.ac.id', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Rizky Hanggoro"}', now(), now()),
+    ('99999999-0001-0000-0000-000000000001', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'admin@kampus.ac.id', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Koordinator Program Studi (Admin)"}', now(), now())
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.profiles (id, name, nim, role, is_active)
+VALUES
+    ('11111111-0001-0000-0000-000000000001', 'Muhamad Zaky Hannan Alim', 'A12.2023.06974', 'student', true),
+    ('11111111-0002-0000-0000-000000000002', 'Valentino Arizona Putra', 'A12.2023.06995', 'student', true),
+    ('11111111-0003-0000-0000-000000000003', 'Edifto Putra Leksmana', 'A12.2023.07009', 'student', true),
+    ('11111111-0004-0000-0000-000000000004', 'Muhamad Ghifar Itqilah', 'A12.2023.07014', 'student', true),
+    ('11111111-0005-0000-0000-000000000005', 'Rizky Hanggoro', 'A12.2023.07020', 'student', true),
+    ('99999999-0001-0000-0000-000000000001', 'Koordinator Program Studi (Admin)', NULL, 'admin', true)
+ON CONFLICT (id) DO NOTHING;
+
