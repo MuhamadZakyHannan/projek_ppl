@@ -4,6 +4,8 @@ export interface UserProfile {
   id: string;
   name: string;
   nim?: string | null;
+  email?: string | null;
+  password?: string;
   role: UserRole;
   isActive: boolean;
   createdAt: string;

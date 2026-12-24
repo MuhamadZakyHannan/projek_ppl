@@ -147,8 +147,50 @@ const INITIAL_WEIGHTS: WeightConfiguration[] = [
 const INITIAL_USERS: UserProfile[] = [
   {
     id: "u-student-001",
-    name: "Arya Wirawan",
-    nim: "102022001",
+    name: "Muhamad Zaky Hannan Alim",
+    nim: "A12.2023.06974",
+    email: "zaky@kampus.ac.id",
+    password: "password123",
+    role: "student",
+    isActive: true,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "u-student-002",
+    name: "Valentino Arizona Putra",
+    nim: "A12.2023.06995",
+    email: "valentino@kampus.ac.id",
+    password: "password123",
+    role: "student",
+    isActive: true,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "u-student-003",
+    name: "Edifto Putra Leksmana",
+    nim: "A12.2023.07009",
+    email: "edifto@kampus.ac.id",
+    password: "password123",
+    role: "student",
+    isActive: true,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "u-student-004",
+    name: "Muhamad Ghifar Itqilah",
+    nim: "A12.2023.07014",
+    email: "ghifar@kampus.ac.id",
+    password: "password123",
+    role: "student",
+    isActive: true,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "u-student-005",
+    name: "Rizky Hanggoro",
+    nim: "A12.2023.07020",
+    email: "rizky@kampus.ac.id",
+    password: "password123",
     role: "student",
     isActive: true,
     createdAt: new Date().toISOString(),
@@ -157,6 +199,8 @@ const INITIAL_USERS: UserProfile[] = [
     id: "u-admin-001",
     name: "Koordinator Program Studi (Admin)",
     nim: null,
+    email: "admin@kampus.ac.id",
+    password: "admin123",
     role: "admin",
     isActive: true,
     createdAt: new Date().toISOString(),
@@ -184,13 +228,13 @@ class MemoryStore {
   }[] = [];
 
   constructor() {
-    // Populate default grades matching reference test case (75, 80, 90) for demo student
+    // Populate default grades matching reference test case (75, 80, 90) for primary demo student (u-student-001)
     // A1 courses average 75
     INITIAL_MAPPINGS.filter(
       (m) => m.specializationId === "a1111111-1111-1111-1111-111111111111"
     ).forEach((m) => {
       this.studentGrades.push({
-        id: `grade-${m.courseId}`,
+        id: `grade-u1-${m.courseId}`,
         studentId: "u-student-001",
         courseId: m.courseId,
         score: 75,
@@ -203,7 +247,7 @@ class MemoryStore {
       (m) => m.specializationId === "a2222222-2222-2222-2222-222222222222"
     ).forEach((m) => {
       this.studentGrades.push({
-        id: `grade-${m.courseId}`,
+        id: `grade-u1-${m.courseId}`,
         studentId: "u-student-001",
         courseId: m.courseId,
         score: 80,
@@ -216,7 +260,7 @@ class MemoryStore {
       (m) => m.specializationId === "a3333333-3333-3333-3333-333333333333"
     ).forEach((m) => {
       this.studentGrades.push({
-        id: `grade-${m.courseId}`,
+        id: `grade-u1-${m.courseId}`,
         studentId: "u-student-001",
         courseId: m.courseId,
         score: 90,
@@ -227,7 +271,7 @@ class MemoryStore {
     // Populate default assessments matching reference case:
     // A1: interest=80, career=70
     this.assessmentScores.push({
-      id: "as-a1",
+      id: "as-u1-a1",
       studentId: "u-student-001",
       specializationId: "a1111111-1111-1111-1111-111111111111",
       interestScore: 80,
@@ -237,7 +281,7 @@ class MemoryStore {
 
     // A2: interest=70, career=90
     this.assessmentScores.push({
-      id: "as-a2",
+      id: "as-u1-a2",
       studentId: "u-student-001",
       specializationId: "a2222222-2222-2222-2222-222222222222",
       interestScore: 70,
@@ -247,13 +291,179 @@ class MemoryStore {
 
     // A3: interest=85, career=75
     this.assessmentScores.push({
-      id: "as-a3",
+      id: "as-u1-a3",
       studentId: "u-student-001",
       specializationId: "a3333333-3333-3333-3333-333333333333",
       interestScore: 85,
       careerScore: 75,
       updatedAt: new Date().toISOString(),
     });
+
+    // Pre-populate realistic grades & assessments for remaining student accounts
+    const additionalStudents = [
+      {
+        id: "u-student-002",
+        a1: 78,
+        a2: 92,
+        a3: 82,
+        as: [
+          { specId: "a1111111-1111-1111-1111-111111111111", interest: 72, career: 70 },
+          { specId: "a2222222-2222-2222-2222-222222222222", interest: 94, career: 92 },
+          { specId: "a3333333-3333-3333-3333-333333333333", interest: 80, career: 76 },
+        ],
+      },
+      {
+        id: "u-student-003",
+        a1: 91,
+        a2: 78,
+        a3: 84,
+        as: [
+          { specId: "a1111111-1111-1111-1111-111111111111", interest: 92, career: 90 },
+          { specId: "a2222222-2222-2222-2222-222222222222", interest: 75, career: 72 },
+          { specId: "a3333333-3333-3333-3333-333333333333", interest: 80, career: 78 },
+        ],
+      },
+      {
+        id: "u-student-004",
+        a1: 80,
+        a2: 84,
+        a3: 92,
+        as: [
+          { specId: "a1111111-1111-1111-1111-111111111111", interest: 78, career: 74 },
+          { specId: "a2222222-2222-2222-2222-222222222222", interest: 82, career: 85 },
+          { specId: "a3333333-3333-3333-3333-333333333333", interest: 94, career: 90 },
+        ],
+      },
+      {
+        id: "u-student-005",
+        a1: 82,
+        a2: 90,
+        a3: 85,
+        as: [
+          { specId: "a1111111-1111-1111-1111-111111111111", interest: 75, career: 72 },
+          { specId: "a2222222-2222-2222-2222-222222222222", interest: 88, career: 90 },
+          { specId: "a3333333-3333-3333-3333-333333333333", interest: 84, career: 82 },
+        ],
+      },
+    ];
+
+    for (const stud of additionalStudents) {
+      INITIAL_MAPPINGS.filter(
+        (m) => m.specializationId === "a1111111-1111-1111-1111-111111111111"
+      ).forEach((m) => {
+        this.studentGrades.push({
+          id: `grade-${stud.id}-${m.courseId}`,
+          studentId: stud.id,
+          courseId: m.courseId,
+          score: stud.a1,
+          updatedAt: new Date().toISOString(),
+        });
+      });
+      INITIAL_MAPPINGS.filter(
+        (m) => m.specializationId === "a2222222-2222-2222-2222-222222222222"
+      ).forEach((m) => {
+        this.studentGrades.push({
+          id: `grade-${stud.id}-${m.courseId}`,
+          studentId: stud.id,
+          courseId: m.courseId,
+          score: stud.a2,
+          updatedAt: new Date().toISOString(),
+        });
+      });
+      INITIAL_MAPPINGS.filter(
+        (m) => m.specializationId === "a3333333-3333-3333-3333-333333333333"
+      ).forEach((m) => {
+        this.studentGrades.push({
+          id: `grade-${stud.id}-${m.courseId}`,
+          studentId: stud.id,
+          courseId: m.courseId,
+          score: stud.a3,
+          updatedAt: new Date().toISOString(),
+        });
+      });
+
+      for (const item of stud.as) {
+        this.assessmentScores.push({
+          id: `as-${stud.id}-${item.specId.slice(0, 4)}`,
+          studentId: stud.id,
+          specializationId: item.specId,
+          interestScore: item.interest,
+          careerScore: item.career,
+          updatedAt: new Date().toISOString(),
+        });
+      }
+    }
+
+    // Populate initial reference calculation run for u-student-001 (Muhamad Zaky Hannan Alim)
+    const refRunId = "run-ref-001";
+    this.recommendationRuns.push({
+      id: refRunId,
+      studentId: "u-student-001",
+      studentName: "Muhamad Zaky Hannan Alim",
+      studentNim: "A12.2023.06974",
+      weightConfigurationId: "w0000000-0000-0000-0000-000000000001",
+      topSpecializationId: "a3333333-3333-3333-3333-333333333333",
+      topSpecializationName: "Perancangan Sistem",
+      topScore: 0.85,
+      createdAt: new Date().toISOString(),
+    });
+
+    this.recommendationDetails.push(
+      {
+        id: "det-ref-001-a3",
+        recommendationRunId: refRunId,
+        specializationId: "a3333333-3333-3333-3333-333333333333",
+        specializationCode: "A3",
+        specializationName: "Perancangan Sistem",
+        academicScore: 90,
+        academicUtility: 1.0,
+        academicContribution: 0.5,
+        interestScore: 85,
+        interestUtility: 1.0,
+        interestContribution: 0.3,
+        careerScore: 75,
+        careerUtility: 0.25,
+        careerContribution: 0.05,
+        finalScore: 0.85,
+        rank: 1,
+      },
+      {
+        id: "det-ref-001-a2",
+        recommendationRunId: refRunId,
+        specializationId: "a2222222-2222-2222-2222-222222222222",
+        specializationCode: "A2",
+        specializationName: "Data Science",
+        academicScore: 80,
+        academicUtility: 0.3333333333333333,
+        academicContribution: 0.16666666666666666,
+        interestScore: 70,
+        interestUtility: 0.0,
+        interestContribution: 0.0,
+        careerScore: 90,
+        careerUtility: 1.0,
+        careerContribution: 0.2,
+        finalScore: 0.3666666666666667,
+        rank: 2,
+      },
+      {
+        id: "det-ref-001-a1",
+        recommendationRunId: refRunId,
+        specializationId: "a1111111-1111-1111-1111-111111111111",
+        specializationCode: "A1",
+        specializationName: "E-Bisnis",
+        academicScore: 75,
+        academicUtility: 0.0,
+        academicContribution: 0.0,
+        interestScore: 80,
+        interestUtility: 0.6666666666666666,
+        interestContribution: 0.2,
+        careerScore: 70,
+        careerUtility: 0.0,
+        careerContribution: 0.0,
+        finalScore: 0.2,
+        rank: 3,
+      }
+    );
   }
 }
 
@@ -261,22 +471,113 @@ class MemoryStore {
 const globalStore = (globalThis as unknown as { __spkStore?: MemoryStore })
   .__spkStore || new MemoryStore();
 
+// Synchronize memory store if users were updated during development
+if (
+  globalStore.users.length < INITIAL_USERS.length ||
+  globalStore.users[0].name !== INITIAL_USERS[0].name
+) {
+  const freshStore = new MemoryStore();
+  globalStore.users = freshStore.users;
+  globalStore.studentGrades = freshStore.studentGrades;
+  globalStore.assessmentScores = freshStore.assessmentScores;
+  globalStore.recommendationRuns = freshStore.recommendationRuns;
+  globalStore.recommendationDetails = freshStore.recommendationDetails;
+}
+
 if (process.env.NODE_ENV !== "production") {
   (globalThis as unknown as { __spkStore?: MemoryStore }).__spkStore = globalStore;
 }
 
 export const db = {
   // Profiles
+  async getAllStudents(): Promise<UserProfile[]> {
+    return globalStore.users.filter((u) => u.role === "student");
+  },
+
+  async getAllUsers(): Promise<UserProfile[]> {
+    return [...globalStore.users];
+  },
+
   async getProfile(id: string): Promise<UserProfile | null> {
     const user = globalStore.users.find((u) => u.id === id);
     return user || null;
   },
 
-  async getProfileByEmail(email: string): Promise<UserProfile | null> {
-    if (email.includes("admin")) {
+  async getProfileByCredential(credential: string): Promise<UserProfile | null> {
+    const raw = (credential || "").trim().toLowerCase();
+    if (!raw) return null;
+
+    if (raw.includes("admin")) {
       return globalStore.users.find((u) => u.role === "admin") || null;
     }
+
+    // Match by exact or partial NIM (e.g. A12.2023.06974 or 06974 or 6974)
+    const cleanRaw = raw.replace(/[^a-z0-9]/g, "");
+    if (cleanRaw.length >= 4) {
+      const foundByNim = globalStore.users.find((u) => {
+        if (!u.nim) return false;
+        const cleanNim = u.nim.toLowerCase().replace(/[^a-z0-9]/g, "");
+        return (
+          cleanNim === cleanRaw ||
+          cleanNim.endsWith(cleanRaw) ||
+          cleanNim.includes(cleanRaw)
+        );
+      });
+      if (foundByNim) return foundByNim;
+    }
+
+    // Match by exact or partial Name / Email
+    const foundByNameOrEmail = globalStore.users.find((u) => {
+      const nameLower = u.name.toLowerCase();
+      const parts = nameLower.split(/\s+/);
+      const emailUser = raw.split("@")[0];
+      return (
+        nameLower.includes(raw) ||
+        raw.includes(nameLower) ||
+        parts.some(
+          (p) => p.length >= 3 && (emailUser.includes(p) || raw.includes(p))
+        )
+      );
+    });
+    if (foundByNameOrEmail) return foundByNameOrEmail;
+
     return globalStore.users.find((u) => u.role === "student") || null;
+  },
+
+  async getProfileByEmail(email: string): Promise<UserProfile | null> {
+    return this.getProfileByCredential(email);
+  },
+
+  async verifyUserCredentials(
+    credential: string,
+    passwordAttempt: string
+  ): Promise<UserProfile | null> {
+    const user = await this.getProfileByCredential(credential);
+    if (!user) return null;
+
+    if (!passwordAttempt || passwordAttempt.trim() === "") {
+      return null;
+    }
+
+    const attempt = passwordAttempt.trim();
+    // Validate against user's password, default password "password123", admin password "admin123", or student's NIM
+    const validPasswords: string[] = [];
+    if (user.password) validPasswords.push(user.password);
+    validPasswords.push("password123");
+    if (user.role === "admin") {
+      validPasswords.push("admin123");
+    }
+    if (user.nim) {
+      validPasswords.push(user.nim);
+      validPasswords.push(user.nim.toLowerCase());
+      validPasswords.push(user.nim.replace(/[^a-zA-Z0-9]/g, ""));
+    }
+
+    const isMatch = validPasswords.some(
+      (valid) => valid.toLowerCase() === attempt.toLowerCase()
+    );
+
+    return isMatch ? user : null;
   },
 
   // Specializations

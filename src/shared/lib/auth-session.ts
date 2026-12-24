@@ -9,12 +9,12 @@ export async function getCurrentUser(): Promise<UserProfile | null> {
   const sessionUser = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
   if (!sessionUser) {
-    // Default to student demo user if nothing is set in dev
-    return db.getProfile("u-student-001");
+    return null;
   }
 
   try {
     const parsed = JSON.parse(sessionUser);
+    if (!parsed || !parsed.id) return null;
     const profile = await db.getProfile(parsed.id);
     return profile || null;
   } catch {
@@ -24,7 +24,8 @@ export async function getCurrentUser(): Promise<UserProfile | null> {
 
 export async function setSessionUser(user: UserProfile) {
   const cookieStore = cookies();
-  cookieStore.set(SESSION_COOKIE_NAME, JSON.stringify(user), {
+  const { password: _, ...safeUser } = user;
+  cookieStore.set(SESSION_COOKIE_NAME, JSON.stringify(safeUser), {
     path: "/",
     httpOnly: true,
     sameSite: "lax",
@@ -34,5 +35,12 @@ export async function setSessionUser(user: UserProfile) {
 
 export async function clearSessionUser() {
   const cookieStore = cookies();
+  cookieStore.set(SESSION_COOKIE_NAME, "", {
+    path: "/",
+    httpOnly: true,
+    sameSite: "lax",
+    maxAge: 0,
+    expires: new Date(0),
+  });
   cookieStore.delete(SESSION_COOKIE_NAME);
 }
